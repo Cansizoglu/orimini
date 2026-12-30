@@ -11,7 +11,7 @@ export function SafeImage({ priority, ...props }: ImageProps) {
   if (failed) {
     return (
       <span className="image-fallback" role="img" aria-label={props.alt}>
-        <Image src="/images/orimini-logo-yazi.webp" alt="" width={140} height={43} />
+        <Image src="/images/orimini-logo-yuvarlak.webp" alt="" width={140} height={140} />
       </span>
     );
   }
