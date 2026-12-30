@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductListing } from "@/components/ProductListing";
-import { getContent } from "@/lib/content";
+import { cardProduct, getContent } from "@/lib/content";
+import { buildMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -15,19 +16,18 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const { site, categories } = await getContent();
+  const { site, categories, products } = await getContent();
   const category = categories.find((c) => c.slug === slug);
   if (!category) return {};
   return {
-    title: { absolute: `${category.seoTitle} | ${site.name}` },
-    description: category.seoDescription,
-    alternates: { canonical: `/kategori/${category.slug}` },
-    openGraph: {
+    ...buildMetadata(site, {
       title: category.seoTitle,
       description: category.seoDescription,
-      url: `/kategori/${category.slug}`,
-      ...(category.image ? { images: [{ url: category.image, alt: category.name }] } : {}),
-    },
+      path: `/kategori/${category.slug}`,
+      images: category.image ? [{ url: category.image, alt: category.name }] : undefined,
+    }),
+    // Boş kategori arama sonuçlarında çıkmasın.
+    ...(products.some((p) => p.category === slug) ? {} : { robots: { index: false, follow: true } }),
   };
 }
 
@@ -55,7 +55,7 @@ export default async function CategoryPage({ params }: Props) {
         </ul>
       </header>
 
-      <ProductListing products={items} />
+      <ProductListing products={items.map(cardProduct)} />
 
       <JsonLd
         data={{

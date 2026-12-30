@@ -43,6 +43,7 @@ Doğum günü ve özel günler için kişiye özel takımlar'),
   ('announcement_text', 'Adana''dan tüm Türkiye''ye kargo · İsim nakışı ücretsiz'),
   ('announcement_show_whatsapp', 'true'),
   ('free_shipping_limit', '2500'),
+  ('shipping_fee', ''),
   ('price_note', '{kargo_limit} ve üzeri siparişlerde kargo ücretsiz. Ödeme ve teslimat WhatsApp üzerinden netleştirilir.'),
   ('product_trust_items', 'nakis | Ücretsiz isim nakışı
 kalp | El emeği dikim

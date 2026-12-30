@@ -100,6 +100,7 @@ export const getContent = cache(async () => {
     seoDescription: str(r.seo_description) || str(r.description),
     image: str(r.image_url),
     tint: str(r.tint) || "#F3DCD4",
+    updatedAt: str(r.updated_at),
   }));
 
   const sizeOrder = new Map(sizes.map((s, i) => [s.id, i]));
@@ -136,6 +137,7 @@ export const getContent = cache(async () => {
       badges: arr(r.badges),
       featured: r.is_featured === true,
       createdAt: str(r.created_at),
+      updatedAt: str(r.updated_at),
       seo: {
         title: str(r.seo_title) || str(r.name),
         description: str(r.seo_description) || str(r.short_description),
@@ -254,6 +256,20 @@ export function ratingFor(content: Content, slug: string) {
   return { count: list.length, average: Math.round(average * 10) / 10 };
 }
 
+// Kartların ihtiyaç duymadığı uzun metinleri çıkarır, sayfa boyutunu küçültür.
+export function cardProduct(p: Product): Product {
+  return {
+    ...p,
+    images: p.images.slice(0, 1),
+    description: "",
+    setContents: [],
+    fabric: "",
+    care: [],
+    personalization: undefined,
+    seo: { title: "", description: "" },
+  };
+}
+
 // Ürün şeridinde gösterilecek ürünler (en fazla 12).
 export function stripProducts(content: Content, source: string, limit = 12) {
   const list = content.products;
@@ -268,11 +284,11 @@ export function stripProducts(content: Content, source: string, limit = 12) {
   else if (source.startsWith("kat:")) out = list.filter((p) => p.category === source.slice(4));
   else if (source.startsWith("rozet:")) out = list.filter((p) => p.badges.includes(source.slice(6)));
   else out = list.filter((p) => p.featured);
-  return (source === "rozet:Yeni" ? newest(out) : out).slice(0, limit);
+  return (source === "rozet:Yeni" ? newest(out) : out).slice(0, limit).map(cardProduct);
 }
 
 export function relatedProducts(content: Content, product: Product, limit = 4) {
   const same = content.products.filter((p) => p.category === product.category && p.slug !== product.slug);
   const others = content.products.filter((p) => p.category !== product.category);
-  return [...same, ...others].slice(0, limit);
+  return [...same, ...others].slice(0, limit).map(cardProduct);
 }

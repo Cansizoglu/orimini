@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
 import { useCatalog } from "@/lib/catalog";
@@ -8,8 +9,9 @@ import { t } from "@/lib/site";
 
 export function FavoritesList() {
   const { slugs, ready } = useFavorites();
-  const { getProduct, site } = useCatalog();
-  if (!ready) return <div className="empty" aria-busy="true" />;
+  const { getProduct, site, loaded, loadProducts } = useCatalog();
+  useEffect(() => loadProducts(), [loadProducts]);
+  if (!ready || (slugs.length > 0 && !loaded)) return <div className="empty" aria-busy="true" />;
   const items = slugs.flatMap((s) => {
     const p = getProduct(s);
     return p ? [p] : [];

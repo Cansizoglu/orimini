@@ -7,6 +7,7 @@ import { SafeImage } from "@/components/SafeImage";
 import { TrustBar } from "@/components/TrustBar";
 import { WhatsAppIcon } from "@/components/icons";
 import { getContent, stripProducts, type Content } from "@/lib/content";
+import { buildMetadata } from "@/lib/seo";
 import { fill, splitLine, t } from "@/lib/site";
 import type { HomeSection, Site } from "@/lib/types";
 import { resolveLink } from "@/lib/whatsapp";
@@ -14,11 +15,12 @@ import { resolveLink } from "@/lib/whatsapp";
 export async function generateMetadata(): Promise<Metadata> {
   const { site, pages } = await getContent();
   const page = pages.find((p) => p.slug === "anasayfa");
-  return {
-    title: { absolute: fill(page?.seoTitle, site) || `${site.name} | ${site.tagline}` },
+  return buildMetadata(site, {
+    title: fill(page?.seoTitle, site) || `${site.name} | ${site.tagline}`,
     description: fill(page?.seoDescription, site) || site.description,
-    alternates: { canonical: "/" },
-  };
+    path: "/",
+    absolute: true,
+  });
 }
 
 // Panelde yazılan butonu doğru linke çevirir ("whatsapp" yazılırsa WhatsApp'a gider).

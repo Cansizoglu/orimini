@@ -7,7 +7,7 @@
   --brown: #5a3825;
   --brown-soft: #7b5b45;
   --ink: #3d2a1f;
-  --muted: #7d6a5c;
+  --muted: #69574a;
   --blush: #f3dcd4;
   --sage: #e4e9dc;
   --lilac: #efe0ea;
@@ -2382,6 +2382,10 @@ tbody tr:last-child td {
   font-size: 0.88rem;
 }
 
+html[data-onay] .consent-banner {
+  display: none;
+}
+
 .consent-banner p {
   margin: 0;
 }
@@ -2538,6 +2542,13 @@ a.promo-card:hover {
   }
 }
 
+.img-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
 /* Anasayfa slider */
 .slider {
   position: relative;
@@ -2666,6 +2677,13 @@ a.promo-card:hover {
 
 .slider-noktalar button[aria-current]::before {
   background: var(--brown);
+}
+
+/* Ekranda görünmeyen bölümler yaklaşınca çizilir */
+.slider ~ .section,
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
 }
 
 /* Ürün şeritleri */

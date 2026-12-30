@@ -1,7 +1,6 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { useCatalog } from "./catalog";
 
 type FavoritesContextValue = {
   slugs: string[];
@@ -16,19 +15,17 @@ const FavoritesContext = createContext<FavoritesContextValue | null>(null);
 export function FavoritesProvider({ children }: { children: React.ReactNode }) {
   const [slugs, setSlugs] = useState<string[]>([]);
   const [ready, setReady] = useState(false);
-  const { getProduct } = useCatalog();
 
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       const parsed = raw ? (JSON.parse(raw) as string[]) : [];
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setSlugs(Array.isArray(parsed) ? parsed.filter((s) => getProduct(s)) : []);
+      setSlugs(Array.isArray(parsed) ? parsed.filter((s) => typeof s === "string") : []);
     } catch {
       setSlugs([]);
     }
     setReady(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {

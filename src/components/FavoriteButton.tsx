@@ -22,7 +22,7 @@ export function FavoriteButton({
       type="button"
       className={`fav-button fav-${variant}${active ? " is-active" : ""}`}
       aria-pressed={active}
-      aria-label={active ? `${name} favorilerden çıkar` : `${name} favorilere ekle`}
+      aria-label={variant === "inline" ? undefined : active ? `${name} favorilerden çıkar` : `${name} favorilere ekle`}
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();

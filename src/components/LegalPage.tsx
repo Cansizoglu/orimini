@@ -1,19 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getContent } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 import { fill, t } from "@/lib/site";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { RichText } from "./RichText";
 
-export async function legalMetadata(slug: string): Promise<Metadata> {
-  const { site, pages } = await getContent();
-  const page = pages.find((p) => p.slug === slug);
-  if (!page) return {};
-  return {
-    title: fill(page.seoTitle || page.title, site),
-    description: fill(page.seoDescription, site) || undefined,
-    alternates: { canonical: `/${slug}` },
-  };
+export function legalMetadata(slug: string): Promise<Metadata> {
+  return pageMetadata(slug);
 }
 
 export async function LegalPage({ slug }: { slug: string }) {

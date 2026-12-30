@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { CartProvider } from "@/lib/cart";
 import { CatalogProvider } from "@/lib/catalog";
+import { consentScript } from "@/lib/consent";
 import { getContent, ratingFor } from "@/lib/content";
 import { FavoritesProvider } from "@/lib/favorites";
 import { absoluteUrl, isOn } from "@/lib/site";
@@ -14,15 +15,15 @@ import { absoluteUrl, isOn } from "@/lib/site";
 export async function SiteShell({ children }: Readonly<{ children: React.ReactNode }>) {
   const content = await getContent();
   const { site, products, categories, sizes, pages } = content;
-  const ratings = Object.fromEntries(products.map((p) => [p.slug, ratingFor(content, p.slug)]));
-  // Tarayıcıya giden katalogda uzun metinler bulunmaz, sayfalar hafif kalır.
-  const catalog = products.map((p) => ({ ...p, description: "", care: [], fabric: "", images: p.images.slice(0, 1) }));
+  const ratings = Object.fromEntries(
+    products.map((p) => [p.slug, ratingFor(content, p.slug)] as const).filter(([, r]) => r.count > 0),
+  );
   const legalTitles = Object.fromEntries(pages.map((p) => [p.slug, p.title]));
   const sameAs = [site.instagram, site.facebook, site.tiktok].filter(Boolean);
 
   const organizationLd = {
     "@context": "https://schema.org",
-    "@type": "ClothingStore",
+    "@type": ["ClothingStore", "OnlineStore"],
     "@id": `${site.url}/#store`,
     name: site.name,
     slogan: site.slogan,
@@ -47,17 +48,21 @@ export async function SiteShell({ children }: Readonly<{ children: React.ReactNo
       contactType: "customer service",
       availableLanguage: ["Turkish"],
     },
+    hasMerchantReturnPolicy: {
+      "@type": "MerchantReturnPolicy",
+      merchantReturnLink: `${site.url}/kargo-ve-iade`,
+    },
     ...(sameAs.length ? { sameAs } : {}),
   };
 
   return (
     <>
+      {isOn(site, "consent_active") && <script dangerouslySetInnerHTML={{ __html: consentScript }} />}
       <a href="#icerik" className="skip-link">
         İçeriğe geç
       </a>
       <CatalogProvider
         site={site}
-        products={catalog}
         categories={categories}
         sizes={sizes}
         ratings={ratings}

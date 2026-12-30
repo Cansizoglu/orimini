@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RichText } from "@/components/RichText";
 import { SafeImage } from "@/components/SafeImage";
 import { getContent } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 import { fill } from "@/lib/site";
 import { resolveLink } from "@/lib/whatsapp";
 
@@ -24,14 +25,8 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const { site, page } = await findPage(slug);
-  if (!page) return {};
-  return {
-    title: fill(page.seoTitle || page.title, site),
-    description: fill(page.seoDescription || page.lead, site) || undefined,
-    alternates: { canonical: `/sayfa/${slug}` },
-    ...(page.image ? { openGraph: { images: [{ url: page.image, alt: page.imageAlt || page.title }] } } : {}),
-  };
+  const { page } = await findPage(slug);
+  return page ? pageMetadata(slug, {}, `/sayfa/${slug}`) : {};
 }
 
 export default async function CustomPage({ params }: Props) {

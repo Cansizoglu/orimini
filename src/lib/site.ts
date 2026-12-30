@@ -139,6 +139,7 @@ export function stripHtml(html: string) {
     .replace(/&nbsp;/g, " ")
     .replace(/&amp;/g, "&")
     .replace(/\s+/g, " ")
+    .replace(/ ([,.;:!?])/g, "$1")
     .trim();
 }
 

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useSite } from "@/lib/catalog";
-import { createClient } from "@/lib/supabase/client";
 import { hasSupabase } from "@/lib/supabase/config";
 import { t } from "@/lib/site";
 import type { Review } from "@/lib/types";
@@ -59,6 +58,8 @@ export function ProductReviews({
     setError(null);
     if (!hasSupabase) return sendViaWhatsApp();
     setSending(true);
+    // Supabase kitaplığı yalnızca yorum gönderilirken iner.
+    const { createClient } = await import("@/lib/supabase/client");
     const { error: insertError } = await createClient()
       .from("reviews")
       .insert({

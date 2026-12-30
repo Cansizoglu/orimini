@@ -1,31 +1,19 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useState } from "react";
 import { useSite } from "@/lib/catalog";
+import { CONSENT_KEY } from "@/lib/consent";
 import { t } from "@/lib/site";
 import { LegalModal, type LegalSlug } from "./LegalModal";
 
-const KEY = "orimini-onay";
-
 export function ConsentBanner() {
   const site = useSite();
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
   const [open, setOpen] = useState<LegalSlug | null>(null);
-
-  useEffect(() => {
-    let seen = false;
-    try {
-      seen = window.localStorage.getItem(KEY) === "1";
-    } catch {
-      seen = false;
-    }
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (!seen) setVisible(true);
-  }, []);
 
   const accept = () => {
     try {
-      window.localStorage.setItem(KEY, "1");
+      window.localStorage.setItem(CONSENT_KEY, "1");
     } catch {
       // depolama kapalıysa sadece bu oturumda gizle
     }

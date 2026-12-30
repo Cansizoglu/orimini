@@ -17,6 +17,7 @@ export type Category = {
   seoDescription: string;
   image: string;
   tint: string;
+  updatedAt: string;
 };
 
 export type ProductImage = { src: string; alt: string };
@@ -41,6 +42,7 @@ export type Product = {
   badges: string[];
   featured: boolean;
   createdAt: string;
+  updatedAt: string;
   seo: { title: string; description: string };
 };
 
