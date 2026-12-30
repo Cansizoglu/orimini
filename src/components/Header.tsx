@@ -55,9 +55,9 @@ export function Header({ menu, mobileMenu }: { menu: MenuLink[]; mobileMenu: Men
           <Image
             src={site.logo}
             alt={site.name}
-            width={320}
-            height={320}
-            sizes="110px"
+            width={360}
+            height={292}
+            sizes="120px"
             loading="eager"
             className="brand-mark"
           />
