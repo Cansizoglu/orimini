@@ -2,19 +2,20 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { DeliveryFields } from "@/components/DeliveryFields";
 import { WhatsAppIcon } from "@/components/icons";
 import { OrderConsent } from "@/components/OrderConsent";
 import { SafeImage } from "@/components/SafeImage";
 import { useCart } from "@/lib/cart";
 import { useCatalog } from "@/lib/catalog";
+import { extraText } from "@/lib/extras";
 import { fill, formatPrice, sizeLabel, t } from "@/lib/site";
-import { cartOrderMessage, whatsappUrl } from "@/lib/whatsapp";
+import { cartOrderMessage, whatsappUrl, type Customer } from "@/lib/whatsapp";
 
 export function CartView() {
   const { lines, total, ready, update, remove } = useCart();
   const { site, categories, sizes } = useCatalog();
-  const [name, setName] = useState("");
-  const [city, setCity] = useState("");
+  const [customer, setCustomer] = useState<Customer>({});
   const [note, setNote] = useState("");
   const [consent, setConsent] = useState(false);
   const [consentError, setConsentError] = useState(false);
@@ -36,8 +37,8 @@ export function CartView() {
   const message = cartOrderMessage(
     site,
     { categories, sizes },
-    lines.map((l) => ({ product: l.product, size: l.size, quantity: l.quantity, personalization: l.personalization })),
-    { name, city, note },
+    lines.map(({ product, size, quantity, personalization, extras }) => ({ product, size, quantity, personalization, extras })),
+    { ...customer, note },
   );
 
   return (
@@ -58,8 +59,13 @@ export function CartView() {
               {l.personalization && <p>
                   {t(site, "txt_cart_embroidery")}: {l.personalization}
                 </p>}
+              {l.extras.length > 0 && (
+                <p>
+                  {t(site, "txt_cart_extras")}: {l.extras.map(extraText).join(", ")}
+                </p>
+              )}
               <p>
-                {formatPrice(l.product.price)} {t(site, "txt_cart_per_item")}
+                {formatPrice(l.unitPrice)} {t(site, "txt_cart_per_item")}
               </p>
             </div>
             <div className="cart-item-side">
@@ -75,7 +81,7 @@ export function CartView() {
               <button type="button" className="remove-button" onClick={() => remove(l.id)}>
                 {t(site, "txt_cart_remove")}
               </button>
-              <p className="price">{formatPrice(l.product.price * l.quantity)}</p>
+              <p className="price">{formatPrice(l.unitPrice * l.quantity)}</p>
             </div>
           </li>
         ))}
@@ -91,20 +97,7 @@ export function CartView() {
             ? t(site, "txt_cart_free_shipping")
             : t(site, "txt_cart_shipping_left", { kalan: formatPrice(site.freeShippingLimit - total) })}
         </p>
-        <div className="field">
-          <label htmlFor="ad">{t(site, "txt_cart_name")}</label>
-          <input id="ad" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
-        </div>
-        <div className="field">
-          <label htmlFor="il">{t(site, "txt_cart_city")}</label>
-          <input
-            id="il"
-            autoComplete="address-level2"
-            placeholder={t(site, "txt_cart_city_placeholder")}
-            value={city}
-            onChange={(e) => setCity(e.target.value)}
-          />
-        </div>
+        <DeliveryFields value={customer} onChange={setCustomer} />
         <div className="field">
           <label htmlFor="siparis-notu">{t(site, "txt_cart_note")}</label>
           <textarea id="siparis-notu" rows={2} value={note} onChange={(e) => setNote(e.target.value)} />

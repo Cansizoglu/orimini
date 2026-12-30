@@ -4,7 +4,7 @@
 export type SettingField = {
   key: string;
   label: string;
-  type?: "text" | "textarea" | "image" | "number" | "checkbox" | "color" | "range";
+  type?: "text" | "textarea" | "image" | "number" | "checkbox" | "color" | "range" | "extras";
   min?: number;
   max?: number;
   hint?: string;
@@ -101,7 +101,7 @@ export const settingGroups: SettingGroup[] = [
         label: "Mesajlar (her satıra bir mesaj)",
         type: "textarea",
         wide: true,
-        default: "{kargo_limit} ve üzeri siparişlerde kargo ücretsiz\nİsim ve tarih nakışı ücretsiz\nWhatsApp'tan tek mesajla kolay sipariş\nDoğum günü ve özel günler için kişiye özel takımlar",
+        default: "{kargo_limit} ve üzeri siparişlerde kargo ücretsiz\nKol manşetine isim nakışı ücretsiz\nWhatsApp'tan tek mesajla kolay sipariş\nDoğum günü ve özel günler için kişiye özel takımlar",
       },
       { key: "marquee_speed", label: "Kayma hızı (1 = çok yavaş, 10 = çok hızlı)", type: "range", min: 1, max: 10, default: "4" },
       { key: "marquee_link", label: "Tıklanınca gideceği adres (boş bırakılabilir)", hint: "Örn: /urunler, /kategori/kiz-elbise veya whatsapp", default: "" },
@@ -117,7 +117,7 @@ export const settingGroups: SettingGroup[] = [
         key: "announcement_text",
         label: "Duyuru yazısı",
         wide: true,
-        default: "Adana'dan tüm Türkiye'ye kargo · İsim nakışı ücretsiz",
+        default: "Adana'dan tüm Türkiye'ye kargo · Kola isim nakışı ücretsiz",
       },
       {
         key: "announcement_show_whatsapp",
@@ -156,11 +156,11 @@ export const settingGroups: SettingGroup[] = [
         default:
           '<p>Siparişler nakış onayından sonra hazırlanır ve genellikle 3-7 iş günü içinde kargoya verilir. {sehir} içi elden teslim için bizimle iletişime geçebilirsiniz.</p><p>Kişiye özel nakış işlenen ürünlerde, üretim hatası dışında iade ve değişim yapılamaz. Ayrıntılar için <a href="/kargo-ve-iade">Kargo ve İade</a> sayfasına bakın.</p>',
       },
-      { key: "personalization_label", label: "Varsayılan nakış alanı başlığı", default: "Nakış yapılacak isim / tarih" },
+      { key: "personalization_label", label: "Varsayılan nakış alanı başlığı", default: "Kol manşetine isim (ücretsiz)" },
       {
         key: "personalization_placeholder",
         label: "Varsayılan nakış örneği",
-        default: "Örn: Muhammed Eren - 28.08.2025",
+        default: "Örn: Muhammed Eren",
       },
       {
         key: "personalization_note",
@@ -168,7 +168,22 @@ export const settingGroups: SettingGroup[] = [
         type: "textarea",
         wide: true,
         default:
-          "İsim ve tarih nakışı ücretsizdir. Yazım kontrolü için siparişten sonra WhatsApp üzerinden teyit alınır.",
+          "Kol manşetine isim nakışı ücretsizdir. Yazım kontrolü için siparişten sonra WhatsApp üzerinden teyit alınır.",
+      },
+      {
+        key: "order_extras",
+        label: "Siparişinize ek ürünler",
+        type: "extras",
+        wide: true,
+        hint: "Ürün sayfasında beden seçiminin altında çıkar. Hepsini silerseniz bölüm görünmez.",
+        default: [
+          "Çorap (beyaz, uzun) | 135 | /images/ekler/corap.svg",
+          "Yaka iğnesi (altın) | 225 | /images/ekler/yaka-ignesi-altin.svg",
+          "Yaka iğnesi (gümüş) | 225 | /images/ekler/yaka-ignesi-gumus.svg",
+          "Askıya isim | 225 | /images/ekler/askiya-isim.svg |  | Askıya işlenecek isim",
+          "Şapka (kasket) | 450 | /images/ekler/kasket.svg",
+          "Yelek | 675 | /images/ekler/yelek.svg | yelekli-pelerinli-takimlar",
+        ].join("\n"),
       },
       {
         key: "order_note_placeholder",
@@ -240,13 +255,17 @@ export const settingGroups: SettingGroup[] = [
       { key: "wa_lbl_category", label: "Mesaj satırı: Kategori", default: "Kategori" },
       { key: "wa_lbl_size", label: "Mesaj satırı: Yaş / Beden", default: "Yaş / Beden" },
       { key: "wa_lbl_qty", label: "Mesaj satırı: Adet", default: "Adet" },
-      { key: "wa_lbl_embroidery", label: "Mesaj satırı: Nakış (isim/tarih)", default: "Nakış (isim/tarih)" },
+      { key: "wa_lbl_embroidery", label: "Mesaj satırı: Kol manşetine isim", default: "Kol manşetine isim" },
+      { key: "wa_lbl_extras", label: "Mesaj satırı: Ek ürünler", default: "Ek ürünler" },
       { key: "wa_lbl_note", label: "Mesaj satırı: Not", default: "Not" },
       { key: "wa_lbl_price", label: "Mesaj satırı: Fiyat", default: "Fiyat" },
       { key: "wa_lbl_link", label: "Mesaj satırı: Link", default: "Link" },
       { key: "wa_lbl_total", label: "Mesaj satırı: Toplam", default: "Toplam" },
       { key: "wa_lbl_name", label: "Mesaj satırı: Ad Soyad", default: "Ad Soyad" },
-      { key: "wa_lbl_city", label: "Mesaj satırı: İl / İlçe", default: "İl / İlçe" },
+      { key: "wa_lbl_address", label: "Mesaj satırı: Açık adres", default: "Açık adres" },
+      { key: "wa_lbl_province", label: "Mesaj satırı: İl", default: "İl" },
+      { key: "wa_lbl_district", label: "Mesaj satırı: İlçe", default: "İlçe" },
+      { key: "wa_lbl_phone", label: "Mesaj satırı: Telefon", default: "Telefon" },
       { key: "wa_lbl_order_note", label: "Mesaj satırı: Sipariş notu", default: "Sipariş notu" },
       { key: "wa_lbl_rating", label: "Mesaj satırı: Puan", default: "Puan" },
       { key: "wa_lbl_comment", label: "Mesaj satırı: Yorum", default: "Yorum" },
@@ -304,6 +323,11 @@ export const settingGroups: SettingGroup[] = [
       { key: "txt_size_label", label: "Beden seçimi başlığı", default: "Yaş / Beden" },
       { key: "txt_size_guide_link", label: "Beden rehberi linki", default: "Beden rehberi" },
       { key: "txt_size_required", label: "Beden seçilmedi uyarısı", default: "Lütfen yaş / beden seçin." },
+      { key: "txt_extras_title", label: "Ek ürünler başlığı", default: "Siparişinize ek" },
+      { key: "txt_extras_note", label: "Ek ürünler notu", wide: true, default: "Şapka ve yelek takımınızın renginde hazırlanır." },
+      { key: "txt_extras_required", label: "Ek ürün yazısı boşsa uyarı", default: "Lütfen işlenecek ismi yazın." },
+      { key: "txt_order_total", label: "Ek ürün seçilince çıkan toplam", default: "Toplam" },
+      { key: "txt_delivery_title", label: "Teslimat bilgileri başlığı", default: "Teslimat bilgileri (isteğe bağlı)" },
       { key: "txt_order_note_label", label: "Sipariş notu başlığı", default: "Sipariş notu (isteğe bağlı)" },
       { key: "txt_add_to_cart", label: "Sepete ekle butonu", default: "Sepete ekle" },
       { key: "txt_order_whatsapp", label: "WhatsApp sipariş butonu", default: "WhatsApp ile sipariş ver" },
@@ -353,15 +377,20 @@ export const settingGroups: SettingGroup[] = [
       { key: "txt_cart_empty_text", label: "Sepet boş yazısı", wide: true, default: "Beğendiğiniz ürünleri sepete ekleyip hepsini tek mesajla sipariş verebilirsiniz." },
       { key: "txt_cart_empty_button", label: "Sepet boş butonu", default: "Alışverişe başla" },
       { key: "txt_cart_size", label: "Sepet: beden etiketi", default: "Yaş / Beden" },
-      { key: "txt_cart_embroidery", label: "Sepet: nakış etiketi", default: "Nakış" },
+      { key: "txt_cart_embroidery", label: "Sepet: kol manşeti etiketi", default: "Kol manşetine isim" },
       { key: "txt_cart_per_item", label: "Sepet: adet fiyatı eki", default: "/ adet" },
       { key: "txt_cart_remove", label: "Sepet: kaldır", default: "Kaldır" },
       { key: "txt_cart_total", label: "Sepet: toplam", default: "Toplam" },
       { key: "txt_cart_free_shipping", label: "Kargo ücretsiz yazısı", default: "Kargo ücretsiz." },
       { key: "txt_cart_shipping_left", label: "Kargo için kalan ({kalan} = tutar)", wide: true, default: "{kalan} daha ekleyin, kargo ücretsiz olsun." },
       { key: "txt_cart_name", label: "Sepet: ad soyad etiketi", default: "Ad Soyad" },
-      { key: "txt_cart_city", label: "Sepet: il/ilçe etiketi", default: "İl / İlçe" },
-      { key: "txt_cart_city_placeholder", label: "Sepet: il/ilçe örneği", default: "Örn: Adana / Çukurova" },
+      { key: "txt_cart_address", label: "Teslimat: açık adres etiketi", default: "Açık adres" },
+      { key: "txt_cart_address_placeholder", label: "Teslimat: açık adres örneği", default: "Mahalle, sokak, bina ve daire no" },
+      { key: "txt_cart_province", label: "Teslimat: il etiketi", default: "İl" },
+      { key: "txt_cart_district", label: "Teslimat: ilçe etiketi", default: "İlçe" },
+      { key: "txt_cart_phone", label: "Teslimat: telefon etiketi", default: "Telefon" },
+      { key: "txt_cart_phone_placeholder", label: "Teslimat: telefon örneği", default: "05xx xxx xx xx" },
+      { key: "txt_cart_extras", label: "Sepet: ek ürünler etiketi", default: "Ek ürünler" },
       { key: "txt_cart_note", label: "Sepet: sipariş notu etiketi", default: "Sipariş notu" },
       { key: "txt_fav_empty_title", label: "Favori yok başlığı", default: "Henüz favori ürününüz yok" },
       { key: "txt_fav_empty_text", label: "Favori yok yazısı", wide: true, default: "Ürünlerin üzerindeki kalbe dokunarak beğendiklerinizi buraya ekleyebilirsiniz." },

@@ -2944,3 +2944,104 @@ a.promo-card:hover {
 .category-card-media img {
   object-position: center 8%;
 }
+
+/* Siparişe ek ürünler ve teslimat bilgileri */
+.extras-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.extra-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.extra-option input {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--brown);
+}
+
+.extra-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+  padding: 10px 6px;
+  text-align: center;
+  border: 1.5px solid var(--sand);
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+}
+
+.extra-card img {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.extra-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.extra-price {
+  margin-top: auto;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--brown);
+}
+
+.extra-option input:checked + .extra-card {
+  border-color: var(--brown);
+  background: var(--white);
+}
+
+.extra-option input:focus-visible + .extra-card {
+  outline: 2px solid var(--brown);
+  outline-offset: 2px;
+}
+
+.order-total {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-weight: 800;
+  color: var(--brown);
+}
+
+.delivery-box summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--brown);
+}
+
+.delivery-box .delivery-fields {
+  margin-top: 12px;
+}
+
+.delivery-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.delivery-fields .field-name,
+.delivery-fields .field-address,
+.delivery-fields .field-phone {
+  grid-column: 1 / -1;
+}
+
+.extra-question {
+  margin-bottom: 8px;
+}

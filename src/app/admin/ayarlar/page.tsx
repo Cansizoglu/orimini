@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { Save, CheckCircle, Search } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
+import ExtrasField from '@/components/admin/ExtrasField'
 import ImageUpload from '@/components/admin/ImageUpload'
 import Shortcodes from '@/components/admin/Shortcodes'
 import { revalidateSite } from '@/components/admin/revalidate'
@@ -45,6 +46,7 @@ export default function AdminAyarlarPage() {
     const val = settings[f.key] ?? ''
     switch (f.type) {
       case 'textarea': return <textarea className="admin-input" rows={3} value={val} onChange={(e) => u(f.key, e.target.value)} />
+      case 'extras': return <ExtrasField value={val} onChange={(v) => u(f.key, v)} />
       case 'image': return <ImageUpload value={val} onChange={(url) => u(f.key, url)} />
       case 'number': return <input type="number" className="admin-input" value={val} onChange={(e) => u(f.key, e.target.value)} />
       case 'checkbox': return <div className="flex items-center gap-2 pt-1"><input type="checkbox" id={f.key} className="w-4 h-4" checked={val === 'true'} onChange={(e) => u(f.key, e.target.checked ? 'true' : 'false')} /><label htmlFor={f.key} className="text-sm font-semibold">{f.label}</label></div>
