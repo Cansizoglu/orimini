@@ -54,7 +54,10 @@ kalkan | Nakış onayı sonrası üretim'),
   ('personalization_placeholder', 'Örn: Muhammed Eren'),
   ('personalization_note', 'Kol manşetine isim nakışı ücretsizdir. Yazım kontrolü için siparişten sonra WhatsApp üzerinden teyit alınır.'),
   ('order_extras', 'Çorap (beyaz, uzun) | 135 | /images/ekler/corap.svg
-Makosen ayakkabı | 585 | /images/ekler/makosen.svg |  | Ayakkabı numarası
+Makosen siyah | 585 | /images/ekler/makosen-siyah.webp |  | Siyah makosen ayakkabı numarası
+Makosen beyaz gold | 585 | /images/ekler/makosen-beyaz-gold.webp |  | Beyaz gold makosen ayakkabı numarası
+Makosen beyaz | 585 | /images/ekler/makosen-beyaz.webp |  | Beyaz makosen ayakkabı numarası
+Makosen bej | 585 | /images/ekler/makosen-bej.webp |  | Bej makosen ayakkabı numarası
 Askıya isim | 225 | /images/ekler/askiya-isim.svg |  | Askıya işlenecek isim
 Şapka (kasket) | 450 | /images/ekler/kasket.svg
 Yelek | 675 | /images/ekler/yelek.svg | yelekli-pelerinli-takimlar'),
