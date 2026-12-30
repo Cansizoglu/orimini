@@ -20,9 +20,9 @@ export function Footer({ content }: { content: Content }) {
           <Image
             src={site.footerLogo}
             alt={`${site.name} logosu`}
-            width={720}
-            height={221}
-            sizes="230px"
+            width={320}
+            height={320}
+            sizes="150px"
             className="footer-logo"
           />
           <p>{fill(site.raw.footer_about_text, site)}</p>
