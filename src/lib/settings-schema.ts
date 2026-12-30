@@ -178,8 +178,7 @@ export const settingGroups: SettingGroup[] = [
         hint: "Ürün sayfasında beden seçiminin altında çıkar. Hepsini silerseniz bölüm görünmez.",
         default: [
           "Çorap (beyaz, uzun) | 135 | /images/ekler/corap.svg",
-          "Yaka iğnesi (altın) | 225 | /images/ekler/yaka-ignesi-altin.svg",
-          "Yaka iğnesi (gümüş) | 225 | /images/ekler/yaka-ignesi-gumus.svg",
+          "Makosen ayakkabı | 585 | /images/ekler/makosen.svg |  | Ayakkabı numarası",
           "Askıya isim | 225 | /images/ekler/askiya-isim.svg |  | Askıya işlenecek isim",
           "Şapka (kasket) | 450 | /images/ekler/kasket.svg",
           "Yelek | 675 | /images/ekler/yelek.svg | yelekli-pelerinli-takimlar",
