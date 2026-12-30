@@ -408,7 +408,7 @@ insert into pages (slug, title, seo_title, seo_description, is_system, is_active
 <p>Nakışsız ürünlerde teslimden itibaren 14 gün içinde cayma hakkı vardır. Kişiye özel nakış işlenen ürünlerde, Mesafeli Sözleşmeler Yönetmeliği md. 15/1-ç uyarınca cayma hakkı bulunmaz. Ayrıntılar <a href="/mesafeli-satis-sozlesmesi">Mesafeli Satış Sözleşmesi</a>''nde yer alır.</p>
 <h2>Şikâyet ve başvuru</h2>
 <p>Talep ve şikâyetlerinizi {telefon} numaralı WhatsApp hattına iletebilirsiniz. Tüketici Hakem Heyetleri ve Tüketici Mahkemeleri''ne başvuru hakkınız saklıdır.</p>', null, null, null, null),
-  ('kvkk-aydinlatma-metni', 'KVKK Aydınlatma Metni', null, '{site_adi} kişisel verilerin korunması aydınlatma metni.', true, true, 12, null, null, null, '<p>{satici_unvan} ("Veri Sorumlusu") olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında kişisel verilerinizi aşağıda açıklanan şekilde işliyoruz.</p>
+  ('kvkk-aydinlatma-metni', 'KVKK Aydınlatma Metni', null, '{site_adi} kişisel verilerin korunması aydınlatma metni: siparişte hangi bilgilerin neden alındığı, nasıl saklandığı ve KVKK haklarınız.', true, true, 12, null, null, null, '<p>{satici_unvan} ("Veri Sorumlusu") olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında kişisel verilerinizi aşağıda açıklanan şekilde işliyoruz.</p>
 <h2>İşlenen kişisel veriler</h2>
 <ul>
 <li>Kimlik ve iletişim: ad, soyad, telefon numarası, teslimat adresi, e-posta</li>
@@ -430,7 +430,7 @@ insert into pages (slug, title, seo_title, seo_description, is_system, is_active
 <h2>Haklarınız</h2>
 <p>KVKK md. 11 uyarınca; verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya silinmesini isteme, aktarıldığı üçüncü kişileri öğrenme, itiraz etme ve zararın giderilmesini talep etme haklarına sahipsiniz. Başvurularınızı {kvkk_iletisim} üzerinden iletebilirsiniz; talepler en geç 30 gün içinde yanıtlanır.</p>
 <p><strong>Veri sorumlusu:</strong> {satici_unvan}, {satici_adres}</p>', null, null, null, null),
-  ('cerez-politikasi', 'Çerez Politikası', null, '{site_adi} çerez ve tarayıcı depolama politikası.', true, true, 13, null, null, null, '<p>{site_url} yalnızca sitenin çalışması için gerekli olan tarayıcı depolamasını kullanır. Reklam veya takip çerezi kullanılmaz.</p>
+  ('cerez-politikasi', 'Çerez Politikası', null, '{site_adi} çerez ve tarayıcı depolama politikası: sitede hangi bilgilerin tarayıcınızda tutulduğu ve bunları nasıl silebileceğiniz.', true, true, 13, null, null, null, '<p>{site_url} yalnızca sitenin çalışması için gerekli olan tarayıcı depolamasını kullanır. Reklam veya takip çerezi kullanılmaz.</p>
 <h2>Kullanılan depolama alanları</h2>
 <ul>
 <li><strong>orimini-sepet:</strong> Sepete eklediğiniz ürünleri hatırlar.</li>

@@ -5367,7 +5367,7 @@
             "slug": "kvkk-aydinlatma-metni",
             "title": "KVKK Aydınlatma Metni",
             "content": "<p>{satici_unvan} (\"Veri Sorumlusu\") olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu (\"KVKK\") kapsamında kişisel verilerinizi aşağıda açıklanan şekilde işliyoruz.</p>\n<h2>İşlenen kişisel veriler</h2>\n<ul>\n<li>Kimlik ve iletişim: ad, soyad, telefon numarası, teslimat adresi, e-posta</li>\n<li>Sipariş bilgileri: ürün, beden, nakış yapılacak isim ve tarih, ödeme bilgisi (dekont)</li>\n<li>Yorum bilgileri: ad, şehir, puan ve yorum metni</li>\n<li>Teknik veriler: sepet ve favoriler (yalnızca tarayıcınızda tutulur), zorunlu çerezler</li>\n</ul>\n<h2>İşleme amaçları ve hukuki sebepler</h2>\n<ul>\n<li>Siparişin alınması, hazırlanması, teslimi ve faturalandırılması (KVKK md. 5/2-c: sözleşmenin ifası)</li>\n<li>Yasal saklama ve bildirim yükümlülükleri (md. 5/2-ç: hukuki yükümlülük)</li>\n<li>Talep ve şikâyetlerin yanıtlanması (md. 5/2-f: meşru menfaat)</li>\n<li>Onayınızla ürün yorumlarının yayınlanması (md. 5/1: açık rıza)</li>\n</ul>\n<h2>Aktarım</h2>\n<p>Kişisel verileriniz yalnızca siparişin teslimi için kargo şirketlerine, ödeme için bankalara ve yasal zorunluluk halinde yetkili kamu kurumlarına aktarılır. Sipariş yazışmaları WhatsApp (Meta Platforms) üzerinden yürütüldüğünden, mesajlarınız bu hizmetin sunucularında işlenir.</p>\n<h2>Toplama yöntemi</h2>\n<p>Verileriniz, internet sitesi ve WhatsApp üzerinden sizin tarafınızdan iletilmesi yoluyla toplanır.</p>\n<h2>Haklarınız</h2>\n<p>KVKK md. 11 uyarınca; verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya silinmesini isteme, aktarıldığı üçüncü kişileri öğrenme, itiraz etme ve zararın giderilmesini talep etme haklarına sahipsiniz. Başvurularınızı {kvkk_iletisim} üzerinden iletebilirsiniz; talepler en geç 30 gün içinde yanıtlanır.</p>\n<p><strong>Veri sorumlusu:</strong> {satici_unvan}, {satici_adres}</p>",
-            "seo_description": "{site_adi} kişisel verilerin korunması aydınlatma metni.",
+            "seo_description": "{site_adi} kişisel verilerin korunması aydınlatma metni: siparişte hangi bilgilerin neden alındığı, nasıl saklandığı ve KVKK haklarınız.",
             "is_system": true,
             "is_active": true,
             "sort_order": 12
@@ -5376,7 +5376,7 @@
             "slug": "cerez-politikasi",
             "title": "Çerez Politikası",
             "content": "<p>{site_url} yalnızca sitenin çalışması için gerekli olan tarayıcı depolamasını kullanır. Reklam veya takip çerezi kullanılmaz.</p>\n<h2>Kullanılan depolama alanları</h2>\n<ul>\n<li><strong>orimini-sepet:</strong> Sepete eklediğiniz ürünleri hatırlar.</li>\n<li><strong>orimini-favoriler:</strong> Beğendiğiniz ürünleri hatırlar.</li>\n<li><strong>orimini-onay:</strong> Bu bilgilendirmeyi gördüğünüzü hatırlar.</li>\n</ul>\n<p>Bu bilgiler yalnızca sizin tarayıcınızda tutulur, sunucumuza gönderilmez. Tarayıcı ayarlarınızdan dilediğiniz zaman silebilirsiniz. İleride analiz aracı eklenirse bu metin güncellenecek ve onayınız alınacaktır.</p>",
-            "seo_description": "{site_adi} çerez ve tarayıcı depolama politikası.",
+            "seo_description": "{site_adi} çerez ve tarayıcı depolama politikası: sitede hangi bilgilerin tarayıcınızda tutulduğu ve bunları nasıl silebileceğiniz.",
             "is_system": true,
             "is_active": true,
             "sort_order": 13
