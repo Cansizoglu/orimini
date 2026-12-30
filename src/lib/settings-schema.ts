@@ -49,8 +49,8 @@ export const settingGroups: SettingGroup[] = [
   {
     title: "🖼️ Logo ve görseller",
     fields: [
-      { key: "logo_url", label: "Header logosu", type: "image", default: "/images/orimini-logo-yuvarlak.webp" },
-      { key: "footer_logo_url", label: "Footer logosu (boşsa header logosu)", type: "image", default: "" },
+      { key: "logo_url", label: "Header logosu", type: "image", default: "/images/orimini-logo-ust.webp" },
+      { key: "footer_logo_url", label: "Footer logosu (boşsa header logosu)", type: "image", default: "/images/orimini-logo-tam.webp" },
       {
         key: "schema_logo_url",
         label: "Kare logo / monogram (Google için)",
