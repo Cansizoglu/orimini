@@ -42,7 +42,7 @@ export default function AdminDashboard() {
   const cards = [
     { label: 'Ürünler', count: stats.products, icon: ShoppingBag, href: '/admin/urunler', color: 'bg-purple-500' },
     { label: 'Kategoriler', count: stats.categories, icon: FolderTree, href: '/admin/kategoriler', color: 'bg-cyan-500' },
-    { label: 'Bannerlar', count: stats.banners, icon: Megaphone, href: '/admin/bannerlar', color: 'bg-orange-500' },
+    { label: 'Slider / Bannerlar', count: stats.banners, icon: Megaphone, href: '/admin/bannerlar', color: 'bg-orange-500' },
     { label: 'Sayfalar', count: stats.pages, icon: FileText, href: '/admin/sayfalar', color: 'bg-emerald-500' },
     { label: 'SSS', count: stats.faqs, icon: HelpCircle, href: '/admin/sss', color: 'bg-blue-500' },
     { label: 'Ürün Yorumları', count: stats.reviews, icon: MessageSquare, href: '/admin/yorumlar', color: 'bg-yellow-500', badge: stats.pending_reviews },

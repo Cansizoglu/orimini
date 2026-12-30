@@ -27,7 +27,7 @@ export const settingGroups: SettingGroup[] = [
         type: "textarea",
         wide: true,
         default:
-          "Orimini, Adana'da el emeğiyle hazırlanan kişiye özel nakışlı salopet takımlar, kız çocuk elbiseleri ve yenidoğan setleri sunar. 0-3 aydan 10 yaşa kadar beden seçenekleri, WhatsApp ile kolay sipariş.",
+          "Orimini, Adana'da el emeğiyle hazırlanan kişiye özel nakışlı uzun ve kısa salopet takımlar, önlüklü ve pelerinli doğum günü takımları sunar. Bedene özel dikim, WhatsApp ile kolay sipariş.",
       },
       {
         key: "keywords",
@@ -35,7 +35,7 @@ export const settingGroups: SettingGroup[] = [
         type: "textarea",
         wide: true,
         default:
-          "kişiye özel bebek kıyafeti, isim nakışlı salopet takım, kısa salopet takım, uzun salopet takım, kız çocuk elbise, doğum günü kıyafeti, bebek papyonlu takım, Adana bebek giyim",
+          "kişiye özel bebek kıyafeti, isim nakışlı salopet takım, kısa salopet takım, uzun salopet takım, önlüklü bebek takımı, doğum günü kıyafeti, bebek papyonlu takım, Adana bebek giyim",
       },
       {
         key: "site_url",
@@ -132,6 +132,7 @@ export const settingGroups: SettingGroup[] = [
     description: "Metinlerde {kargo_limit}, {sehir}, {telefon}, {site_adi} gibi kısa kodlar kullanabilirsiniz.",
     fields: [
       { key: "free_shipping_limit", label: "Ücretsiz kargo limiti (TL)", type: "number", default: "2500" },
+      { key: "shipping_fee", label: "Limit altındaki kargo ücreti (TL)", type: "number", hint: "Yazarsanız Google ürün sonuçlarına kargo bilgisi olarak gider. Boşsa bildirilmez.", default: "" },
       {
         key: "price_note",
         label: "Fiyatın altındaki not",

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { Price } from "@/components/Price";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductGallery } from "@/components/ProductGallery";
 import { ProductOrderPanel } from "@/components/ProductOrderPanel";
@@ -12,7 +13,9 @@ import { Stars } from "@/components/Stars";
 import { RichText } from "@/components/RichText";
 import { iconFor } from "@/components/icons";
 import { getContent, ratingFor, relatedProducts, reviewsFor } from "@/lib/content";
-import { absoluteUrl, fill, findCategory, formatPrice, sizeRange, splitLine, stripHtml, t } from "@/lib/site";
+import { productJsonLd } from "@/lib/product-schema";
+import { buildMetadata } from "@/lib/seo";
+import { fill, findCategory, sizeRange, splitLine, t } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,22 +26,15 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const { products } = await getContent();
+  const { site, products } = await getContent();
   const product = products.find((p) => p.slug === slug);
   if (!product) return {};
-  const { title, description } = product.seo;
-  return {
-    title,
-    description,
-    alternates: { canonical: `/urun/${product.slug}` },
-    openGraph: {
-      type: "website",
-      title,
-      description,
-      url: `/urun/${product.slug}`,
-      images: product.images.map((i) => ({ url: i.src, alt: i.alt })),
-    },
-  };
+  return buildMetadata(site, {
+    title: product.seo.title,
+    description: product.seo.description,
+    path: `/urun/${product.slug}`,
+    images: product.images.map((x) => ({ url: x.src, alt: x.alt })),
+  });
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -50,7 +46,6 @@ export default async function ProductPage({ params }: Props) {
 
   const category = findCategory(categories, product.category);
   const related = relatedProducts(content, product);
-  const availableSizes = sizes.filter((s) => product.sizes.includes(s.id)).map((s) => s.label);
   const reviews = reviewsFor(content, product.slug);
   const rating = ratingFor(content, product.slug);
   const trustItems = site.raw.product_trust_items
@@ -62,47 +57,7 @@ export default async function ProductPage({ params }: Props) {
       return parts.length >= 2 ? { icon: parts[0], text: parts.slice(1).join(" ") } : { icon: "kalp", text: parts[0] };
     });
 
-  const productLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.name,
-    sku: product.code,
-    mpn: product.code,
-    description: [product.shortDescription, stripHtml(product.description)].join(" ").trim(),
-    image: product.images.map((i) => absoluteUrl(site, i.src)),
-    brand: { "@type": "Brand", name: site.name },
-    category: category?.name,
-    color: product.color,
-    material: product.fabric,
-    size: availableSizes.join(", "),
-    offers: {
-      "@type": "Offer",
-      url: `${site.url}/urun/${product.slug}`,
-      priceCurrency: "TRY",
-      price: product.price,
-      availability: "https://schema.org/InStock",
-      itemCondition: "https://schema.org/NewCondition",
-      seller: { "@type": "Organization", name: site.name },
-    },
-    ...(rating.count > 0
-      ? {
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: rating.average,
-            reviewCount: rating.count,
-            bestRating: 5,
-            worstRating: 1,
-          },
-          review: reviews.slice(0, 10).map((r) => ({
-            "@type": "Review",
-            author: { "@type": "Person", name: r.author },
-            datePublished: r.date,
-            reviewBody: r.comment,
-            reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
-          })),
-        }
-      : {}),
-  };
+  const productLd = productJsonLd({ site, sizes, product, category, reviews, rating });
 
   return (
     <div className="container">
@@ -132,17 +87,16 @@ export default async function ProductPage({ params }: Props) {
             <span>
               {t(site, "txt_product_code")}: <strong>{product.code}</strong>
             </span>
-            <span>
-              {t(site, "txt_color")}: <strong>{product.color}</strong>
-            </span>
+            {product.color && (
+              <span>
+                {t(site, "txt_color")}: <strong>{product.color}</strong>
+              </span>
+            )}
             <span>
               {t(site, "txt_size")}: <strong>{sizeRange(sizes, product)}</strong>
             </span>
           </div>
-          <p className="price product-price">
-            {product.oldPrice && <del>{formatPrice(product.oldPrice)}</del>}
-            <span>{formatPrice(product.price)}</span>
-          </p>
+          <Price product={product} className="price product-price" />
           <p className="price-note">{fill(site.raw.price_note, site)}</p>
           <p className="product-summary">{product.shortDescription}</p>
 

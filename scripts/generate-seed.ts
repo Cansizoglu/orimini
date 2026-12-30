@@ -3,7 +3,7 @@
 import { writeFileSync } from "node:fs";
 import { seed } from "../src/data/seed";
 
-const order = ["site_settings", "sizes", "categories", "products", "home_sections", "pages", "faqs", "menu_items"];
+const order = ["site_settings", "sizes", "categories", "products", "home_sections", "pages", "faqs", "menu_items", "banners"];
 const conflict: Record<string, string> = {
   site_settings: "key",
   sizes: "slug",

@@ -5,7 +5,7 @@
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
 import { seed, type Row } from "@/data/seed";
-import { buildSite } from "./site";
+import { buildSite, discountPercent } from "./site";
 import { hasSupabase } from "./supabase/config";
 import { createPublicClient } from "./supabase/public";
 import type { Banner, Category, Faq, HomeSection, MenuLink, Page, Product, Review, Site, Size } from "./types";
@@ -69,7 +69,7 @@ const loadAll = unstable_cache(
     const results = await Promise.all(tables.map(fetchTable));
     return Object.fromEntries(tables.map((t, i) => [t, results[i]])) as Record<Table, Row[]>;
   },
-  ["orimini-content-v2"],
+  ["orimini-content-v3"],
   // Veri yapısı değiştiğinde anahtar sürümünü artırın, eski önbellek kullanılmasın.
   { tags: [CONTENT_TAG], revalidate: 3600 },
 );
@@ -100,6 +100,7 @@ export const getContent = cache(async () => {
     seoDescription: str(r.seo_description) || str(r.description),
     image: str(r.image_url),
     tint: str(r.tint) || "#F3DCD4",
+    updatedAt: str(r.updated_at),
   }));
 
   const sizeOrder = new Map(sizes.map((s, i) => [s.id, i]));
@@ -135,6 +136,8 @@ export const getContent = cache(async () => {
             },
       badges: arr(r.badges),
       featured: r.is_featured === true,
+      createdAt: str(r.created_at),
+      updatedAt: str(r.updated_at),
       seo: {
         title: str(r.seo_title) || str(r.name),
         description: str(r.seo_description) || str(r.short_description),
@@ -168,6 +171,7 @@ export const getContent = cache(async () => {
       .split("\n")
       .map((l) => l.trim())
       .filter(Boolean),
+    source: str(r.source),
     active: active(r),
   }));
 
@@ -252,8 +256,39 @@ export function ratingFor(content: Content, slug: string) {
   return { count: list.length, average: Math.round(average * 10) / 10 };
 }
 
+// Kartların ihtiyaç duymadığı uzun metinleri çıkarır, sayfa boyutunu küçültür.
+export function cardProduct(p: Product): Product {
+  return {
+    ...p,
+    images: p.images.slice(0, 1),
+    description: "",
+    setContents: [],
+    fabric: "",
+    care: [],
+    personalization: undefined,
+    seo: { title: "", description: "" },
+  };
+}
+
+// Ürün şeridinde gösterilecek ürünler (en fazla 12).
+export function stripProducts(content: Content, source: string, limit = 12) {
+  const list = content.products;
+  const newest = (l: Product[]) =>
+    l
+      .map((p, i) => ({ p, i }))
+      .sort((a, b) => b.p.createdAt.localeCompare(a.p.createdAt) || b.i - a.i)
+      .map((x) => x.p);
+  let out: Product[];
+  if (source === "son") out = newest(list);
+  else if (source === "indirimli") out = list.filter((p) => discountPercent(p) > 0);
+  else if (source.startsWith("kat:")) out = list.filter((p) => p.category === source.slice(4));
+  else if (source.startsWith("rozet:")) out = list.filter((p) => p.badges.includes(source.slice(6)));
+  else out = list.filter((p) => p.featured);
+  return (source === "rozet:Yeni" ? newest(out) : out).slice(0, limit).map(cardProduct);
+}
+
 export function relatedProducts(content: Content, product: Product, limit = 4) {
   const same = content.products.filter((p) => p.category === product.category && p.slug !== product.slug);
   const others = content.products.filter((p) => p.category !== product.category);
-  return [...same, ...others].slice(0, limit);
+  return [...same, ...others].slice(0, limit).map(cardProduct);
 }

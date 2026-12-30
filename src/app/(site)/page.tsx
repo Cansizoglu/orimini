@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { HomeSlider } from "@/components/HomeSlider";
 import { ProductCard } from "@/components/ProductCard";
+import { ProductStrip } from "@/components/ProductStrip";
 import { SafeImage } from "@/components/SafeImage";
 import { TrustBar } from "@/components/TrustBar";
 import { WhatsAppIcon } from "@/components/icons";
-import { getContent, type Content } from "@/lib/content";
+import { getContent, stripProducts, type Content } from "@/lib/content";
+import { buildMetadata } from "@/lib/seo";
 import { fill, splitLine, t } from "@/lib/site";
 import type { HomeSection, Site } from "@/lib/types";
 import { resolveLink } from "@/lib/whatsapp";
@@ -12,11 +15,12 @@ import { resolveLink } from "@/lib/whatsapp";
 export async function generateMetadata(): Promise<Metadata> {
   const { site, pages } = await getContent();
   const page = pages.find((p) => p.slug === "anasayfa");
-  return {
-    title: { absolute: fill(page?.seoTitle, site) || `${site.name} | ${site.tagline}` },
+  return buildMetadata(site, {
+    title: fill(page?.seoTitle, site) || `${site.name} | ${site.tagline}`,
     description: fill(page?.seoDescription, site) || site.description,
-    alternates: { canonical: "/" },
-  };
+    path: "/",
+    absolute: true,
+  });
 }
 
 // Panelde yazılan butonu doğru linke çevirir ("whatsapp" yazılırsa WhatsApp'a gider).
@@ -71,7 +75,37 @@ function SectionHead({ s, site, id }: { s: HomeSection; site: Site; id: string }
 
 function renderSection(s: HomeSection, content: Content, index: number) {
   const { site, categories, products, banners } = content;
+  if (s.key.startsWith("urun-")) {
+    const list = stripProducts(content, s.source);
+    if (list.length === 0) return null;
+    return (
+      <section className="section serit" aria-labelledby={s.key} key={s.key}>
+        <div className="container">
+          <SectionHead s={s} site={site} id={s.key} />
+          <ProductStrip>
+            {list.map((p) => (
+              <ProductCard key={p.slug} product={p} />
+            ))}
+          </ProductStrip>
+        </div>
+      </section>
+    );
+  }
   switch (s.key) {
+    case "slider":
+      return (
+        <HomeSlider
+          key={s.key}
+          slides={banners.map((b) => ({
+            ...b,
+            title: fill(b.title, site),
+            subtitle: fill(b.subtitle, site),
+            buttonText: fill(b.buttonText, site),
+            ...resolveLink(site, b.buttonLink),
+          }))}
+        />
+      );
+
     case "hero":
       return (
         <section className="hero" key={s.key}>

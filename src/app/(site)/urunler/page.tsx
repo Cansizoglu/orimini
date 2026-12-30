@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ProductListing } from "@/components/ProductListing";
-import { getContent } from "@/lib/content";
+import { cardProduct, getContent } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { fill } from "@/lib/site";
 
@@ -27,7 +27,7 @@ export default async function ProductsPage() {
           ))}
         </ul>
       </header>
-      <ProductListing products={products} categories={categories.map(({ slug, name }) => ({ slug, name }))} />
+      <ProductListing products={products.map(cardProduct)} categories={categories.map(({ slug, name }) => ({ slug, name }))} />
     </div>
   );
 }

@@ -27,11 +27,11 @@ type CartContextValue = {
 const STORAGE_KEY = "orimini-sepet";
 const CartContext = createContext<CartContextValue | null>(null);
 
-function readStorage(getProduct: (slug: string) => Product | undefined): CartItem[] {
+function readStorage(): CartItem[] {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     const parsed = raw ? (JSON.parse(raw) as CartItem[]) : [];
-    return Array.isArray(parsed) ? parsed.filter((i) => getProduct(i.slug)) : [];
+    return Array.isArray(parsed) ? parsed.filter((i) => i?.slug && i.quantity > 0) : [];
   } catch {
     return [];
   }
@@ -39,25 +39,30 @@ function readStorage(getProduct: (slug: string) => Product | undefined): CartIte
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
-  const [ready, setReady] = useState(false);
-  const { getProduct } = useCatalog();
+  const [restored, setRestored] = useState(false);
+  const { getProduct, loaded, loadProducts } = useCatalog();
+  // Sepette ürün varsa ad ve fiyatları için ürün listesi beklenir.
+  const ready = restored && (items.length === 0 || loaded);
 
   useEffect(() => {
     // Sepet yalnızca tarayıcıda tutulur; sunucu render'ında boş başlar.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setItems(readStorage(getProduct));
-    setReady(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    setItems(readStorage());
+    setRestored(true);
   }, []);
 
   useEffect(() => {
-    if (!ready) return;
+    if (items.length > 0) loadProducts();
+  }, [items, loadProducts]);
+
+  useEffect(() => {
+    if (!restored) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     } catch {
       // Gizli sekme vb. durumlarda sepet sadece bu oturumda kalır.
     }
-  }, [items, ready]);
+  }, [items, restored]);
 
   const add = useCallback((item: Omit<CartItem, "id">) => {
     setItems((prev) => {

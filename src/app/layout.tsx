@@ -7,6 +7,8 @@ const serif = Cormorant_Garamond({
   weight: ["500", "600", "700"],
   variable: "--font-serif",
   display: "swap",
+  // Başlık yazı tipi ilk görseli bekletmesin diye önden indirilmez.
+  preload: false,
 });
 
 const sans = Nunito({
@@ -59,7 +61,7 @@ export async function generateViewport(): Promise<Viewport> {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="tr" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="tr" suppressHydrationWarning className={`${serif.variable} ${sans.variable}`}>
       <body>{children}</body>
     </html>
   );

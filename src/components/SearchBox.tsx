@@ -15,14 +15,14 @@ export function SearchBox({ className = "" }: { className?: string }) {
   const router = useRouter();
   const listId = useId();
   const blurTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const { products, categories, sizes } = useCatalog();
+  const { products, categories, sizes, loaded, loadProducts } = useCatalog();
   const site = useSite();
   const index = useMemo(() => buildIndex(products, categories, sizes), [products, categories, sizes]);
   const results = useMemo(
     () => (query.trim().length >= 2 ? searchProducts(index, query, 5) : []),
     [index, query],
   );
-  const showList = focused && query.trim().length >= 2;
+  const showList = loaded && focused && query.trim().length >= 2;
 
   return (
     <form
@@ -50,6 +50,7 @@ export function SearchBox({ className = "" }: { className?: string }) {
         onChange={(e) => setQuery(e.target.value)}
         onFocus={() => {
           if (blurTimer.current) clearTimeout(blurTimer.current);
+          loadProducts();
           setFocused(true);
         }}
         onBlur={() => {

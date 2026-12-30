@@ -117,6 +117,14 @@ export function ClockIcon({ size = 20, className }: IconProps) {
   );
 }
 
+export function ChevronIcon({ size = 22, className, dir = "right" }: IconProps & { dir?: "left" | "right" }) {
+  return (
+    <svg {...base(size)} className={className}>
+      <path d={dir === "left" ? "m14.5 5.5-6.5 6.5 6.5 6.5" : "m9.5 5.5 6.5 6.5-6.5 6.5"} />
+    </svg>
+  );
+}
+
 export function SearchIcon({ size = 22, className }: IconProps) {
   return (
     <svg {...base(size)} className={className}>

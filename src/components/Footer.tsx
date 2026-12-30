@@ -22,6 +22,7 @@ export function Footer({ content }: { content: Content }) {
             alt={`${site.name} logosu`}
             width={720}
             height={221}
+            sizes="230px"
             className="footer-logo"
           />
           <p>{fill(site.raw.footer_about_text, site)}</p>

@@ -46,13 +46,15 @@ export default function AdminUrunlerPage() {
         { key: 'slug', label: 'Slug (URL)', type: 'text', required: true, placeholder: 'kirmizi-sirk-temali-kisa-salopet-takim', section: 'Temel bilgiler' },
         { key: 'code', label: 'Ürün kodu', type: 'text', placeholder: 'ORM-1001', section: 'Temel bilgiler' },
         { key: 'category_slug', label: 'Kategori', type: 'select', options: categories, required: true, section: 'Temel bilgiler' },
-        { key: 'price', label: 'Fiyat (TL)', type: 'number', required: true, section: 'Temel bilgiler' },
-        { key: 'old_price', label: 'Eski fiyat (indirim için, boş bırakılabilir)', type: 'number', section: 'Temel bilgiler' },
         { key: 'color', label: 'Renk', type: 'text', placeholder: 'Kırmızı / Beyaz', section: 'Temel bilgiler' },
-        { key: 'badges', label: 'Rozetler (her satıra bir tane, ör. Kişiye Özel, Çok Satan, İndirim)', type: 'lines', section: 'Temel bilgiler' },
+        { key: 'badges', label: 'Rozetler (her satıra bir tane, ör. Kişiye Özel, Çok Satan, Yeni)', type: 'lines', section: 'Temel bilgiler' },
         { key: 'is_featured', label: 'Anasayfada öne çıkar', type: 'checkbox', section: 'Temel bilgiler' },
         { key: 'is_active', label: 'Sitede yayında', type: 'checkbox', section: 'Temel bilgiler' },
         { key: 'sort_order', label: 'Sıra', type: 'number', section: 'Temel bilgiler' },
+
+        { key: 'old_price', label: 'Eski fiyat (TL, üstü çizili görünür)', type: 'number', section: 'Fiyat ve indirim', hint: 'İndirim yoksa boş bırakın.' },
+        { key: 'price', label: 'Yeni fiyat (TL, satış fiyatı)', type: 'number', required: true, section: 'Fiyat ve indirim' },
+        { key: 'indirim', label: 'İndirim (%)', type: 'discount', section: 'Fiyat ve indirim', hint: 'Yüzdeyi yazın, yeni fiyat kendiliğinden hesaplansın.' },
 
         { key: 'images', label: 'Ürün görselleri', type: 'gallery', section: 'Görseller' },
 
@@ -71,6 +73,7 @@ export default function AdminUrunlerPage() {
 
         { key: 'seo_title', label: '🔍 Meta başlık (~60 karakter)', type: 'text', wide: true, section: 'SEO' },
         { key: 'seo_description', label: '🔍 Meta açıklama (~155 karakter)', type: 'textarea', section: 'SEO' },
+        { key: 'seo', label: "Google'da böyle görünür", type: 'seo', path: '/urun/', section: 'SEO' },
       ]}
       defaultValues={{
         name: '', slug: '', code: '', category_slug: categories[0]?.value ?? '', price: 0, old_price: null, color: '',
