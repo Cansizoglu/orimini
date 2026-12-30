@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { useCatalog } from "./catalog";
+import { extrasTotal, pickExtras, type PickedExtra } from "./extras";
 import type { Product } from "./types";
 
 export type CartItem = {
@@ -10,11 +11,18 @@ export type CartItem = {
   size: string;
   quantity: number;
   personalization?: string;
+  // Seçilen ek ürünlerin adları
+  extras?: string[];
+  // Ek ürün adı -> müşterinin yazdığı (ör. askıya işlenecek isim)
+  extraAnswers?: Record<string, string>;
 };
+
+// unitPrice: ürün ve seçilen ek ürünler, tek adet
+export type CartLine = Omit<CartItem, "extras"> & { product: Product; extras: PickedExtra[]; unitPrice: number };
 
 type CartContextValue = {
   items: CartItem[];
-  lines: (CartItem & { product: Product })[];
+  lines: CartLine[];
   count: number;
   total: number;
   ready: boolean;
@@ -40,7 +48,7 @@ function readStorage(): CartItem[] {
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [restored, setRestored] = useState(false);
-  const { getProduct, loaded, loadProducts } = useCatalog();
+  const { site, getProduct, loaded, loadProducts } = useCatalog();
   // Sepette ürün varsa ad ve fiyatları için ürün listesi beklenir.
   const ready = restored && (items.length === 0 || loaded);
 
@@ -66,7 +74,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const add = useCallback((item: Omit<CartItem, "id">) => {
     setItems((prev) => {
-      const key = `${item.slug}|${item.size}|${item.personalization?.trim() ?? ""}`;
+      const extras = item.extras?.length ? `|${item.extras.map((n) => `${n}:${item.extraAnswers?.[n] ?? ""}`).join("+")}` : "";
+      const key = `${item.slug}|${item.size}|${item.personalization?.trim() ?? ""}${extras}`;
       const existing = prev.find((i) => i.id === key);
       if (existing) {
         return prev.map((i) => (i.id === key ? { ...i, quantity: i.quantity + item.quantity } : i));
@@ -90,20 +99,22 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo(() => {
     const lines = items.flatMap((i) => {
       const product = getProduct(i.slug);
-      return product ? [{ ...i, product }] : [];
+      if (!product) return [];
+      const extras = pickExtras(site, product, i.extras, i.extraAnswers);
+      return [{ ...i, product, extras, unitPrice: product.price + extrasTotal(extras) }];
     });
     return {
       items,
       lines,
       count: lines.reduce((s, l) => s + l.quantity, 0),
-      total: lines.reduce((s, l) => s + l.quantity * l.product.price, 0),
+      total: lines.reduce((s, l) => s + l.quantity * l.unitPrice, 0),
       ready,
       add,
       update,
       remove,
       clear,
     };
-  }, [items, ready, add, update, remove, clear, getProduct]);
+  }, [items, ready, add, update, remove, clear, getProduct, site]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

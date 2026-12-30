@@ -5,9 +5,11 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
 import { useCatalog } from "@/lib/catalog";
-import { t } from "@/lib/site";
+import { extrasFor, extrasTotal, pickExtras } from "@/lib/extras";
+import { formatPrice, t } from "@/lib/site";
 import type { Product } from "@/lib/types";
-import { questionMessage, singleOrderMessage, whatsappUrl } from "@/lib/whatsapp";
+import { questionMessage, singleOrderMessage, whatsappUrl, type Customer } from "@/lib/whatsapp";
+import { DeliveryFields } from "./DeliveryFields";
 import { BagIcon, WhatsAppIcon } from "./icons";
 import { OrderConsent } from "./OrderConsent";
 
@@ -25,7 +27,14 @@ export function ProductOrderPanel({ product }: { product: Product }) {
   const [added, setAdded] = useState(false);
   const [consent, setConsent] = useState(false);
   const [consentError, setConsentError] = useState(false);
+  const [customer, setCustomer] = useState<Customer>({});
+  const [chosen, setChosen] = useState<string[]>([]);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [answerError, setAnswerError] = useState(false);
   const { add } = useCart();
+  const extras = extrasFor(site, product);
+  const picked = pickExtras(site, product, chosen, answers);
+  const missing = picked.find((e) => e.question && !e.answer);
 
   const selectSize = (id: string) => {
     setSize(id);
@@ -36,17 +45,22 @@ export function ProductOrderPanel({ product }: { product: Product }) {
     window.history.replaceState(null, "", url);
   };
 
-  const requireSize = () => {
+  const checkForm = () => {
     if (!size) {
       setError(t(site, "txt_size_required"));
       document.getElementById("beden-secimi")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return false;
     }
+    if (missing) {
+      setAnswerError(true);
+      document.getElementById("ek-urunler")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return false;
+    }
     return true;
   };
 
-  const orderHref = size && consent
-    ? whatsappUrl(site, singleOrderMessage(site, { categories, sizes }, { product, size, quantity, personalization, note }))
+  const orderHref = size && consent && !missing
+    ? whatsappUrl(site, singleOrderMessage(site, { categories, sizes }, { product, size, quantity, personalization, note, extras: picked }, customer))
     : undefined;
 
   return (
@@ -80,6 +94,48 @@ export function ProductOrderPanel({ product }: { product: Product }) {
         )}
       </fieldset>
 
+      {extras.length > 0 && (
+        <fieldset id="ek-urunler" className="size-picker">
+          <legend>{t(site, "txt_extras_title")}</legend>
+          <div className="extras-grid">
+            {extras.map((e) => (
+              <label key={e.name} className="extra-option">
+                <input
+                  type="checkbox"
+                  checked={chosen.includes(e.name)}
+                  onChange={(ev) =>
+                    setChosen((prev) => (ev.target.checked ? [...prev, e.name] : prev.filter((n) => n !== e.name)))
+                  }
+                />
+                <span className="extra-card">
+                  {e.image && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={e.image} alt="" width={96} height={96} loading="lazy" decoding="async" />
+                  )}
+                  <span className="extra-name">{e.name}</span>
+                  <span className="extra-price">+ {formatPrice(e.price)}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+          {picked.filter((e) => e.question).map((e, i) => (
+            <div key={e.name} className="field extra-question">
+              <label htmlFor={`ek-${i}`}>{e.question}</label>
+              <input
+                id={`ek-${i}`}
+                type="text"
+                maxLength={60}
+                aria-invalid={answerError && !e.answer}
+                value={answers[e.name] ?? ""}
+                onChange={(ev) => setAnswers((prev) => ({ ...prev, [e.name]: ev.target.value }))}
+              />
+              {answerError && !e.answer && <p className="form-error" role="alert">{t(site, "txt_extras_required")}</p>}
+            </div>
+          ))}
+          <p className="field-hint">{t(site, "txt_extras_note")}</p>
+        </fieldset>
+      )}
+
       {product.personalization && (
         <div className="field">
           <label htmlFor="nakis">{product.personalization.label}</label>
@@ -107,6 +163,13 @@ export function ProductOrderPanel({ product }: { product: Product }) {
         />
       </div>
 
+      {picked.length > 0 && (
+        <p className="order-total" role="status">
+          <span>{t(site, "txt_order_total")}</span>
+          <strong>{formatPrice((product.price + extrasTotal(picked)) * quantity)}</strong>
+        </p>
+      )}
+
       <div className="order-row">
         <div className="qty" aria-label="Adet">
           <button type="button" aria-label="Adedi azalt" onClick={() => setQuantity((q) => Math.max(1, q - 1))}>
@@ -121,14 +184,19 @@ export function ProductOrderPanel({ product }: { product: Product }) {
           type="button"
           className="btn btn-outline"
           onClick={() => {
-            if (!requireSize() || !size) return;
-            add({ slug: product.slug, size, quantity, personalization });
+            if (!checkForm() || !size) return;
+            add({ slug: product.slug, size, quantity, personalization, extras: picked.map((e) => e.name), extraAnswers: answers });
             setAdded(true);
           }}
         >
           <BagIcon size={20} /> {t(site, "txt_add_to_cart")}
         </button>
       </div>
+
+      <details className="delivery-box">
+        <summary>{t(site, "txt_delivery_title")}</summary>
+        <DeliveryFields value={customer} onChange={setCustomer} />
+      </details>
 
       <OrderConsent
         checked={consent}
@@ -147,7 +215,7 @@ export function ProductOrderPanel({ product }: { product: Product }) {
         onClick={(e) => {
           if (!orderHref) {
             e.preventDefault();
-            if (!requireSize()) return;
+            if (!checkForm()) return;
             if (!consent) setConsentError(true);
           }
         }}

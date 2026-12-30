@@ -1,4 +1,5 @@
 import { findCategory, fill, formatPrice, sizeLabel, t } from "./site";
+import { extrasTotal, extraText, type PickedExtra } from "./extras";
 import type { Category, Product, Site, Size } from "./types";
 
 export type OrderLine = {
@@ -7,7 +8,19 @@ export type OrderLine = {
   quantity: number;
   personalization?: string;
   note?: string;
+  extras?: PickedExtra[];
 };
+
+export type Customer = {
+  name?: string;
+  address?: string;
+  province?: string;
+  district?: string;
+  phone?: string;
+  note?: string;
+};
+
+const lineTotal = (l: OrderLine) => (l.product.price + extrasTotal(l.extras ?? [])) * l.quantity;
 
 type Catalog = { categories: Category[]; sizes: Size[] };
 
@@ -26,7 +39,7 @@ export function resolveLink(site: Site, link: string) {
 }
 
 function describeLine(site: Site, catalog: Catalog, line: OrderLine, index?: number) {
-  const { product, size, quantity, personalization, note } = line;
+  const { product, size, quantity, personalization, note, extras = [] } = line;
   const prefix = index === undefined ? "" : `${index + 1}) `;
   const rows = [
     `${prefix}${t(site, "wa_lbl_product")}: ${product.name}`,
@@ -36,32 +49,45 @@ function describeLine(site: Site, catalog: Catalog, line: OrderLine, index?: num
     `${t(site, "wa_lbl_qty")}: ${quantity}`,
   ];
   if (personalization?.trim()) rows.push(`${t(site, "wa_lbl_embroidery")}: ${personalization.trim()}`);
+  if (extras.length)
+    rows.push(`${t(site, "wa_lbl_extras")}: ${extras.map(extraText).join(", ")}`);
   if (note?.trim()) rows.push(`${t(site, "wa_lbl_note")}: ${note.trim()}`);
-  rows.push(`${t(site, "wa_lbl_price")}: ${formatPrice(product.price * quantity)}`);
+  rows.push(`${t(site, "wa_lbl_price")}: ${formatPrice(lineTotal(line))}`);
   rows.push(`${t(site, "wa_lbl_link")}: ${site.url}/urun/${product.slug}?beden=${size}`);
   return rows.join("\n");
 }
 
-export function singleOrderMessage(site: Site, catalog: Catalog, line: OrderLine) {
-  return [t(site, "wa_single_order"), "", describeLine(site, catalog, line)].join("\n");
+function customerRows(site: Site, customer: Customer) {
+  const rows: [string, string | undefined][] = [
+    ["wa_lbl_name", customer.name],
+    ["wa_lbl_address", customer.address],
+    ["wa_lbl_province", customer.province],
+    ["wa_lbl_district", customer.district],
+    ["wa_lbl_phone", customer.phone],
+    ["wa_lbl_order_note", customer.note],
+  ];
+  return rows.flatMap(([label, value]) => (value?.trim() ? [`${t(site, label)}: ${value.trim()}`] : []));
+}
+
+export function singleOrderMessage(site: Site, catalog: Catalog, line: OrderLine, customer: Customer = {}) {
+  const rows = customerRows(site, customer);
+  return [t(site, "wa_single_order"), "", describeLine(site, catalog, line), ...(rows.length ? ["", ...rows] : [])].join("\n");
 }
 
 export function cartOrderMessage(
   site: Site,
   catalog: Catalog,
   lines: OrderLine[],
-  customer: { name?: string; city?: string; note?: string } = {},
+  customer: Customer = {},
 ) {
-  const total = lines.reduce((sum, l) => sum + l.product.price * l.quantity, 0);
+  const total = lines.reduce((sum, l) => sum + lineTotal(l), 0);
   const parts = [
     t(site, "wa_cart_order"),
     "",
     ...lines.map((l, i) => describeLine(site, catalog, l, i) + "\n"),
     `${t(site, "wa_lbl_total")}: ${formatPrice(total)}`,
   ];
-  if (customer.name?.trim()) parts.push(`${t(site, "wa_lbl_name")}: ${customer.name.trim()}`);
-  if (customer.city?.trim()) parts.push(`${t(site, "wa_lbl_city")}: ${customer.city.trim()}`);
-  if (customer.note?.trim()) parts.push(`${t(site, "wa_lbl_order_note")}: ${customer.note.trim()}`);
+  parts.push(...customerRows(site, customer));
   return parts.join("\n");
 }
 
