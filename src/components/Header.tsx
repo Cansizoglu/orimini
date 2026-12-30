@@ -62,6 +62,25 @@ export function Header({ menu, mobileMenu }: { menu: MenuLink[]; mobileMenu: Men
           />
         </Link>
 
+        <nav id="ana-menu" className={`main-nav${open ? " is-open" : ""}`} aria-label="Ana menü">
+          <ul className="container">
+            {menu.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} onClick={close} aria-current={pathname === l.href ? "page" : undefined}>
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+            {mobileMenu.map((l) => (
+              <li key={`m-${l.href}-${l.label}`} className="main-nav-extra">
+                <Link href={l.href} onClick={close}>
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <SearchBox className="header-search" />
 
         <div className="header-actions">
@@ -86,25 +105,6 @@ export function Header({ menu, mobileMenu }: { menu: MenuLink[]; mobileMenu: Men
       </div>
 
       <Marquee site={site} />
-
-      <nav id="ana-menu" className={`main-nav${open ? " is-open" : ""}`} aria-label="Ana menü">
-        <ul className="container">
-          {menu.map((l) => (
-            <li key={l.href}>
-              <Link href={l.href} onClick={close} aria-current={pathname === l.href ? "page" : undefined}>
-                {l.label}
-              </Link>
-            </li>
-          ))}
-          {mobileMenu.map((l) => (
-            <li key={`m-${l.href}-${l.label}`} className="main-nav-extra">
-              <Link href={l.href} onClick={close}>
-                {l.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </header>
   );
 }

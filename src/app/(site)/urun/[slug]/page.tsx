@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { Price } from "@/components/Price";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductGallery } from "@/components/ProductGallery";
 import { ProductOrderPanel } from "@/components/ProductOrderPanel";
@@ -12,7 +13,7 @@ import { Stars } from "@/components/Stars";
 import { RichText } from "@/components/RichText";
 import { iconFor } from "@/components/icons";
 import { getContent, ratingFor, relatedProducts, reviewsFor } from "@/lib/content";
-import { absoluteUrl, fill, findCategory, formatPrice, sizeRange, splitLine, stripHtml, t } from "@/lib/site";
+import { absoluteUrl, fill, findCategory, sizeRange, splitLine, stripHtml, t } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -139,10 +140,7 @@ export default async function ProductPage({ params }: Props) {
               {t(site, "txt_size")}: <strong>{sizeRange(sizes, product)}</strong>
             </span>
           </div>
-          <p className="price product-price">
-            {product.oldPrice && <del>{formatPrice(product.oldPrice)}</del>}
-            <span>{formatPrice(product.price)}</span>
-          </p>
+          <Price product={product} className="price product-price" />
           <p className="price-note">{fill(site.raw.price_note, site)}</p>
           <p className="product-summary">{product.shortDescription}</p>
 

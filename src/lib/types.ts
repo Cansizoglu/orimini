@@ -40,6 +40,7 @@ export type Product = {
   personalization?: { label: string; placeholder: string; note: string };
   badges: string[];
   featured: boolean;
+  createdAt: string;
   seo: { title: string; description: string };
 };
 
@@ -64,6 +65,8 @@ export type HomeSection = {
   button2Text: string;
   button2Link: string;
   items: string[];
+  // Ürün şeritlerinin kaynağı: one-cikan, indirimli, son, rozet:Ad ya da kat:slug
+  source: string;
   active: boolean;
 };
 

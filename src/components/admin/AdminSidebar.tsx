@@ -13,7 +13,7 @@ const menuItems = [
   { href: '/admin/kategoriler', label: 'Kategoriler', icon: FolderTree },
   { href: '/admin/bedenler', label: 'Bedenler', icon: Ruler },
   { href: '/admin/anasayfa', label: 'Anasayfa', icon: Home },
-  { href: '/admin/bannerlar', label: 'Bannerlar', icon: Megaphone },
+  { href: '/admin/bannerlar', label: 'Slider / Bannerlar', icon: Megaphone },
   { href: '/admin/sayfalar', label: 'Sayfalar & Sözleşmeler', icon: FileText },
   { href: '/admin/sss', label: 'SSS (Sorular)', icon: HelpCircle },
   { href: '/admin/yorumlar', label: 'Ürün Yorumları', icon: MessageSquare },

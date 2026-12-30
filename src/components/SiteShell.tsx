@@ -15,6 +15,8 @@ export async function SiteShell({ children }: Readonly<{ children: React.ReactNo
   const content = await getContent();
   const { site, products, categories, sizes, pages } = content;
   const ratings = Object.fromEntries(products.map((p) => [p.slug, ratingFor(content, p.slug)]));
+  // Tarayıcıya giden katalogda uzun metinler bulunmaz, sayfalar hafif kalır.
+  const catalog = products.map((p) => ({ ...p, description: "", care: [], fabric: "", images: p.images.slice(0, 1) }));
   const legalTitles = Object.fromEntries(pages.map((p) => [p.slug, p.title]));
   const sameAs = [site.instagram, site.facebook, site.tiktok].filter(Boolean);
 
@@ -55,7 +57,7 @@ export async function SiteShell({ children }: Readonly<{ children: React.ReactNo
       </a>
       <CatalogProvider
         site={site}
-        products={products}
+        products={catalog}
         categories={categories}
         sizes={sizes}
         ratings={ratings}

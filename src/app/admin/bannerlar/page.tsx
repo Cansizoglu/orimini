@@ -5,8 +5,8 @@ export default function AdminBannerlarPage() {
   return (
     <AdminCrudPage
       table="banners"
-      title="Bannerlar / Kampanyalar"
-      description="Aktif bannerlar anasayfada kart olarak görünür (yeri Anasayfa > Bannerlar bölümünden değiştirilir). Link olarak /urunler, /kategori/kiz-elbise ya da whatsapp yazabilirsiniz. Üst duyuru bandı Site Ayarları'ndadır."
+      title="Slider / Bannerlar"
+      description="Aktif bannerlar anasayfanın en üstündeki kayan slider'da sırayla görünür. Kare ya da dikey fotoğraf en iyi sonucu verir. Link olarak /urunler, /kategori/hazir-urunler ya da whatsapp yazabilirsiniz. Üst duyuru bandı Site Ayarları'ndadır."
       newLabel="Yeni Banner"
       columns={[
         { key: 'image_url', label: 'Görsel', render: (item) => item.image_url ? <img src={item.image_url} alt="" className="w-20 h-12 object-cover rounded" /> : <span className="inline-block w-20 h-12 rounded" style={{ background: item.bg_color }} /> }, // eslint-disable-line @next/next/no-img-element
@@ -19,7 +19,7 @@ export default function AdminBannerlarPage() {
         { key: 'image_url', label: 'Görsel', type: 'image' },
         { key: 'bg_color', label: 'Arka plan rengi', type: 'color' },
         { key: 'button_text', label: 'Buton yazısı', type: 'text', placeholder: 'İncele' },
-        { key: 'button_link', label: 'Buton linki', type: 'text', placeholder: '/kategori/kiz-elbise' },
+        { key: 'button_link', label: 'Buton linki', type: 'text', placeholder: '/kategori/hazir-urunler' },
         { key: 'sort_order', label: 'Sıra', type: 'number' },
         { key: 'is_active', label: 'Aktif', type: 'checkbox' },
       ]}

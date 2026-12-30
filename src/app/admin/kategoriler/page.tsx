@@ -26,6 +26,7 @@ export default function AdminKategorilerPage() {
         { key: 'is_active', label: 'Aktif', type: 'checkbox' },
         { key: 'seo_title', label: '🔍 Meta başlık', type: 'text', wide: true, section: 'SEO' },
         { key: 'seo_description', label: '🔍 Meta açıklama', type: 'textarea', section: 'SEO' },
+        { key: 'seo', label: "Google'da böyle görünür", type: 'seo', path: '/kategori/', section: 'SEO' },
       ]}
       defaultValues={{ name: '', slug: '', short_name: '', tint: '#F3DCD4', description: '', image_url: '', sort_order: 0, is_active: true, seo_title: '', seo_description: '' }}
     />

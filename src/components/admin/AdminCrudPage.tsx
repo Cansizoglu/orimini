@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/client'
 import ImageUpload from '@/components/admin/ImageUpload'
 import ImageGallery from '@/components/admin/ImageGallery'
 import RichEditor from '@/components/admin/RichEditor'
+import { DiscountField, SeoPreview } from '@/components/admin/ProductHelpers'
 import { revalidateSite, slugify } from '@/components/admin/revalidate'
 
 interface ContentItem { id: string; [key: string]: any } // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -14,11 +15,16 @@ type Option = string | { value: string; label: string }
 
 export interface Field {
   key: string; label: string
-  type: 'text' | 'textarea' | 'html' | 'number' | 'checkbox' | 'image' | 'select' | 'lines' | 'color' | 'date' | 'gallery' | 'multicheck'
+  type: 'text' | 'textarea' | 'html' | 'number' | 'checkbox' | 'image' | 'select' | 'lines' | 'color' | 'date' | 'gallery' | 'multicheck' | 'discount' | 'seo'
   options?: Option[]; required?: boolean; placeholder?: string; hint?: string
   wide?: boolean
   section?: string
+  // seo türü: adresin sabit kısmı, ör. /urun/
+  path?: string
 }
+
+// Veritabanına yazılmayan, sadece formda yardımcı olan alanlar
+const isVirtual = (f: Field) => f.type === 'discount' || f.type === 'seo'
 
 export interface Column {
   key: string; label: string
@@ -36,6 +42,8 @@ interface Props {
   canDelete?: (item: ContentItem) => boolean
   newLabel?: string
   allowCreate?: boolean
+  // Yeni kayıtta form dışındaki sabit değerler (ör. section_key)
+  createExtra?: () => Record<string, unknown>
 }
 
 const optValue = (o: Option) => (typeof o === 'string' ? o : o.value)
@@ -43,7 +51,7 @@ const optLabel = (o: Option) => (typeof o === 'string' ? o : o.label)
 
 export default function AdminCrudPage({
   table, title, description, fields, defaultValues, orderBy = 'sort_order', orderAsc = true, nameKey,
-  slugSource, columns, filter, viewUrl, canDelete, newLabel = 'Yeni Ekle', allowCreate = true,
+  slugSource, columns, filter, viewUrl, canDelete, newLabel = 'Yeni Ekle', allowCreate = true, createExtra,
 }: Props) {
   const [items, setItems] = useState<ContentItem[]>([])
   const [editing, setEditing] = useState<Record<string, any> | null>(null) // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -91,13 +99,13 @@ export default function AdminCrudPage({
     setSaving(true)
     const supabase = createClient()
     const payload: Record<string, unknown> = {}
-    for (const f of fields) payload[f.key] = editing[f.key] ?? null
+    for (const f of fields) if (!isVirtual(f)) payload[f.key] = editing[f.key] ?? null
     if (filter) payload[filter.key] = filter.value
 
     try {
       const { error } = editing.id
         ? await supabase.from(table).update(payload).eq('id', editing.id)
-        : await supabase.from(table).insert([payload])
+        : await supabase.from(table).insert([{ ...payload, ...createExtra?.() }])
       if (error) { alert('Hata: ' + error.message); setSaving(false); return }
       setEditing(null); await load()
       await revalidateSite()
@@ -153,6 +161,8 @@ export default function AdminCrudPage({
           </div>
         )
       }
+      case 'discount': return <DiscountField oldPrice={Number(editing.old_price) || 0} price={Number(editing.price) || 0} onChange={(o, p) => setEditing((prev) => (prev ? { ...prev, old_price: o, price: p } : null))} />
+      case 'seo': return <SeoPreview item={editing} path={field.path ?? '/'} />
       default: return <input className="admin-input" value={val} onChange={(e) => { if (field.key === 'slug') setSlugTouched(true); updateField(field.key, e.target.value) }} placeholder={field.placeholder} />
     }
   }
@@ -199,7 +209,7 @@ export default function AdminCrudPage({
               {sec.title && <h3 className="font-bold text-sm text-slate-600 mb-3">{sec.title}</h3>}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {sec.fields.map((field) => (
-                  <div key={field.key} className={field.wide || ['html', 'textarea', 'lines', 'gallery', 'multicheck'].includes(field.type) ? 'md:col-span-2' : ''}>
+                  <div key={field.key} className={field.wide || ['html', 'textarea', 'lines', 'gallery', 'multicheck', 'seo'].includes(field.type) ? 'md:col-span-2' : ''}>
                     {field.type !== 'checkbox' && <label className="block text-sm font-semibold text-gray-700 mb-1">{field.label} {field.required && <span className="text-red-500">*</span>}</label>}
                     {renderField(field)}
                     {field.hint && <p className="text-xs text-gray-400 mt-1">{field.hint}</p>}

@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import { useCatalog } from "@/lib/catalog";
-import { findCategory, formatPrice, sizeRange, t } from "@/lib/site";
+import { sizeRange, t } from "@/lib/site";
 import type { Product } from "@/lib/types";
 import { FavoriteButton } from "./FavoriteButton";
+import { Price } from "./Price";
 import { SafeImage } from "./SafeImage";
 import { Stars } from "./Stars";
 
 export function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
-  const { categories, sizes, ratings, site } = useCatalog();
+  const { sizes, ratings, site } = useCatalog();
   const cover = product.images[0];
   const rating = ratings[product.slug] ?? { count: 0, average: 0 };
   return (
@@ -35,17 +36,14 @@ export function ProductCard({ product, priority = false }: { product: Product; p
           <FavoriteButton slug={product.slug} name={product.name} />
         </div>
         <div className="product-card-body">
-          <p className="product-card-cat">{findCategory(categories, product.category)?.shortName}</p>
+          <p className="product-card-cat">{site.name}</p>
           <h3 className="product-card-title">{product.name}</h3>
           <p className="product-card-sizes">{sizeRange(sizes, product)}</p>
           <p className="product-card-rating">
             <Stars value={rating.average} size={14} />
             <span>({rating.count})</span>
           </p>
-          <p className="price">
-            {product.oldPrice && <del>{formatPrice(product.oldPrice)}</del>}
-            <span>{formatPrice(product.price)}</span>
-          </p>
+          <Price product={product} />
         </div>
       </Link>
     </article>

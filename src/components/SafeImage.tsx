@@ -13,5 +13,7 @@ export function SafeImage(props: ImageProps) {
       </span>
     );
   }
-  return <Image {...props} alt={props.alt} onError={() => setFailed(true)} />;
+  // Ürün fotoğrafları zaten küçük webp olarak hazırlandı; yeniden işlenmeden sunulur.
+  const ready = typeof props.src === "string" && props.src.startsWith("/images/urunler/ady/");
+  return <Image unoptimized={ready} {...props} alt={props.alt} onError={() => setFailed(true)} />;
 }

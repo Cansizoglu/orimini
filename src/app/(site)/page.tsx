@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { HomeSlider } from "@/components/HomeSlider";
 import { ProductCard } from "@/components/ProductCard";
+import { ProductStrip } from "@/components/ProductStrip";
 import { SafeImage } from "@/components/SafeImage";
 import { TrustBar } from "@/components/TrustBar";
 import { WhatsAppIcon } from "@/components/icons";
-import { getContent, type Content } from "@/lib/content";
+import { getContent, stripProducts, type Content } from "@/lib/content";
 import { fill, splitLine, t } from "@/lib/site";
 import type { HomeSection, Site } from "@/lib/types";
 import { resolveLink } from "@/lib/whatsapp";
@@ -71,7 +73,37 @@ function SectionHead({ s, site, id }: { s: HomeSection; site: Site; id: string }
 
 function renderSection(s: HomeSection, content: Content, index: number) {
   const { site, categories, products, banners } = content;
+  if (s.key.startsWith("urun-")) {
+    const list = stripProducts(content, s.source);
+    if (list.length === 0) return null;
+    return (
+      <section className="section serit" aria-labelledby={s.key} key={s.key}>
+        <div className="container">
+          <SectionHead s={s} site={site} id={s.key} />
+          <ProductStrip>
+            {list.map((p) => (
+              <ProductCard key={p.slug} product={p} />
+            ))}
+          </ProductStrip>
+        </div>
+      </section>
+    );
+  }
   switch (s.key) {
+    case "slider":
+      return (
+        <HomeSlider
+          key={s.key}
+          slides={banners.map((b) => ({
+            ...b,
+            title: fill(b.title, site),
+            subtitle: fill(b.subtitle, site),
+            buttonText: fill(b.buttonText, site),
+            ...resolveLink(site, b.buttonLink),
+          }))}
+        />
+      );
+
     case "hero":
       return (
         <section className="hero" key={s.key}>

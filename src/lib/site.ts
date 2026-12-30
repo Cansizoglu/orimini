@@ -63,6 +63,12 @@ export function formatPrice(value: number) {
   }).format(value);
 }
 
+// Eski fiyat yeni fiyattan yüksekse indirim yüzdesi, değilse 0.
+export function discountPercent(p: { price: number; oldPrice?: number }) {
+  if (!p.oldPrice || p.price <= 0 || p.oldPrice <= p.price) return 0;
+  return Math.max(1, Math.round(100 - (p.price * 100) / p.oldPrice));
+}
+
 const escapeHtml = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 

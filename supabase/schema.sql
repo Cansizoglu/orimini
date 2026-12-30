@@ -167,6 +167,7 @@ create policy "reviews_public_insert" on reviews for insert
 
 -- =============================================
 -- ANASAYFA BÖLÜMLERİ (hero, güven bandı, kategoriler, öne çıkanlar, kişiye özel, adımlar, CTA)
+-- source: ürün şeritlerinin kaynağı (one-cikan, indirimli, son, rozet:Ad, kat:slug)
 -- items: her satır bir madde ("başlık | açıklama" veya "ikon | başlık | açıklama")
 -- =============================================
 create table if not exists home_sections (
@@ -183,15 +184,17 @@ create table if not exists home_sections (
   button2_text text,
   button2_link text,
   items text,
+  source text,
   is_active boolean default true,
   sort_order integer default 0,
   created_at timestamptz default now(),
   updated_at timestamptz default now()
 );
+alter table home_sections add column if not exists source text;
 select orimini_setup_table('home_sections');
 
 -- =============================================
--- BANNERLAR / KAMPANYALAR (anasayfada kart olarak görünür)
+-- BANNERLAR / KAMPANYALAR (anasayfadaki slider)
 -- =============================================
 create table if not exists banners (
   id uuid primary key default gen_random_uuid(),
