@@ -7,7 +7,11 @@ import type { ProductImage } from "@/lib/types";
 import { SafeImage } from "./SafeImage";
 import { CloseIcon } from "./icons";
 
-const ZOOM = 2.2;
+// globals.css içindeki --gallery-zoom ile aynı olmalı.
+const ZOOM = 2.4;
+
+// İmlecin altındaki kare (mercek) görselin dışına taşmaz.
+const lensStart = (v: number) => Math.min(Math.max(v - 50 / ZOOM, 0), 100 - 100 / ZOOM);
 
 function Arrow({ dir, onClick, label }: { dir: "prev" | "next"; onClick: () => void; label: string }) {
   return (
@@ -68,15 +72,25 @@ export function ProductGallery({ images, name }: { images: ProductImage[]; name:
   }, [lightbox, many, prev, next]);
 
   const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (window.matchMedia("(hover: none)").matches) return;
     const r = e.currentTarget.getBoundingClientRect();
     setZoom({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });
   };
 
+  const zoomStyle = zoom
+    ? ({
+        "--ox": `${zoom.x}%`,
+        "--oy": `${zoom.y}%`,
+        "--lx": `${lensStart(zoom.x)}%`,
+        "--ly": `${lensStart(zoom.y)}%`,
+      } as React.CSSProperties)
+    : undefined;
+
   return (
-    <div className="gallery">
-      <div className="gallery-stage">
+    <div className={`gallery${zoom ? " is-zooming" : ""}`}>
+      <div className="gallery-stage" style={zoomStyle}>
         <div
-          className={`gallery-main${zoom ? " is-zooming" : ""}`}
+          className="gallery-main"
           onMouseMove={onMove}
           onMouseLeave={() => setZoom(null)}
           onClick={() => {
@@ -96,14 +110,7 @@ export function ProductGallery({ images, name }: { images: ProductImage[]; name:
           aria-label={`${current.alt}. Büyütmek için tıklayın.`}
           {...swipe}
         >
-          <div
-            className="gallery-zoom"
-            style={
-              zoom
-                ? { transform: `scale(${ZOOM})`, transformOrigin: `${zoom.x}% ${zoom.y}%` }
-                : undefined
-            }
-          >
+          <div className="gallery-zoom">
             <SafeImage
               key={current.src}
               src={current.src}
@@ -113,10 +120,18 @@ export function ProductGallery({ images, name }: { images: ProductImage[]; name:
               sizes="(max-width: 900px) 100vw, 50vw"
             />
           </div>
+          {zoom && <span className="gallery-lens" aria-hidden />}
           <span className="gallery-hint" aria-hidden>
             {t(site, "txt_gallery_hint")}
           </span>
         </div>
+        {zoom && (
+          <div className="gallery-pane" aria-hidden>
+            <div>
+              <SafeImage key={current.src} src={current.src} alt="" fill priority sizes="120vw" />
+            </div>
+          </div>
+        )}
         {many && (
           <>
             <Arrow dir="prev" onClick={prev} label="Önceki görsel" />
