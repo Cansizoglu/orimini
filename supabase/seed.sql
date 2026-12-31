@@ -49,7 +49,7 @@ Doğum günü ve özel günler için kişiye özel takımlar'),
 kalp | El emeği dikim
 kargo | Türkiye geneli kargo
 kalkan | Nakış onayı sonrası üretim'),
-  ('product_shipping_text', '<p>Siparişler nakış onayından sonra hazırlanır ve genellikle 3-7 iş günü içinde kargoya verilir. {sehir} içi elden teslim için bizimle iletişime geçebilirsiniz.</p><p>Kişiye özel nakış işlenen ürünlerde, üretim hatası dışında iade ve değişim yapılamaz. Ayrıntılar için <a href="/kargo-ve-iade">Kargo ve İade</a> sayfasına bakın.</p>'),
+  ('product_shipping_text', '<p>Siparişler nakış onayından sonra hazırlanır ve genellikle 3-7 iş günü içinde kargoya verilir. {sehir} içi elden teslim için bizimle iletişime geçebilirsiniz.</p><p><strong>Kişiye özel ürünlerde iade yoktur.</strong> İsim yazdırılan veya kişiye özel hazırlanan ürünlerde, üretim hatası dışında iade ve değişim yapılmaz. Ayrıntılar için <a href="/kargo-ve-iade">Kargo ve İade</a> sayfasına bakın.</p>'),
   ('personalization_label', 'Kol manşetine isim (ücretsiz)'),
   ('personalization_placeholder', 'Örn: Muhammed Eren'),
   ('personalization_note', 'Kol manşetine isim nakışı ücretsizdir. Yazım kontrolü için siparişten sonra WhatsApp üzerinden teyit alınır.'),
@@ -80,6 +80,13 @@ Yelek | 675 | /images/ekler/yelek.svg | yelekli-pelerinli-takimlar'),
   ('wa_lbl_size', 'Yaş / Beden'),
   ('wa_lbl_qty', 'Adet'),
   ('wa_lbl_embroidery', 'Kol manşetine isim'),
+  ('wa_lbl_child_age', 'Çocuğun yaşı'),
+  ('wa_lbl_child_height', 'Çocuğun boyu (cm)'),
+  ('wa_lbl_child_weight', 'Çocuğun kilosu (kg)'),
+  ('wa_lbl_child_chest', 'Göğüs (cm)'),
+  ('wa_lbl_child_arm', 'Kol boyu (cm)'),
+  ('wa_lbl_child_leg', 'Pantolon boyu (cm)'),
+  ('wa_no_return', 'Kişiye özel üründe, üretim hatası dışında iade ve değişim olmadığını biliyorum.'),
   ('wa_lbl_extras', 'Ek ürünler'),
   ('wa_lbl_note', 'Not'),
   ('wa_lbl_price', 'Fiyat'),
@@ -136,6 +143,21 @@ Yelek | 675 | /images/ekler/yelek.svg | yelekli-pelerinli-takimlar'),
   ('txt_extras_note', 'Şapka ve yelek takımınızın renginde hazırlanır.'),
   ('txt_extras_required', 'Lütfen işlenecek ismi yazın.'),
   ('txt_order_total', 'Toplam'),
+  ('txt_child_title', 'Çocuğun bilgileri'),
+  ('txt_child_note', 'Takımınız bu bilgilere göre hazırlanır, lütfen eksiksiz yazın.'),
+  ('txt_child_age', 'Yaşı'),
+  ('txt_child_age_placeholder', 'Örn: 14 aylık'),
+  ('txt_child_height', 'Boyu (cm)'),
+  ('txt_child_height_placeholder', 'Örn: 82'),
+  ('txt_child_weight', 'Kilosu (kg)'),
+  ('txt_child_weight_placeholder', 'Örn: 11,5'),
+  ('txt_child_more', 'Biliyorsanız bunları da yazın (isteğe bağlı):'),
+  ('txt_child_chest', 'Göğüs (cm)'),
+  ('txt_child_arm', 'Kol boyu (cm)'),
+  ('txt_child_leg', 'Pantolon boyu (cm)'),
+  ('txt_child_required', 'Lütfen çocuğun yaşını, boyunu ve kilosunu yazın.'),
+  ('txt_no_return_title', 'Kişiye özel ürünlerde iade yoktur'),
+  ('txt_no_return_text', 'İsim yazdırılan veya kişiye özel hazırlanan ürünler sadece sizin için üretilir. Üretim hatası dışında iade ve değişim yapılmaz.'),
   ('txt_delivery_title', 'Teslimat bilgileri (isteğe bağlı)'),
   ('txt_order_note_label', 'Sipariş notu (isteğe bağlı)'),
   ('txt_add_to_cart', 'Sepete ekle'),
@@ -176,6 +198,7 @@ Yelek | 675 | /images/ekler/yelek.svg | yelekli-pelerinli-takimlar'),
   ('txt_cart_empty_button', 'Alışverişe başla'),
   ('txt_cart_size', 'Yaş / Beden'),
   ('txt_cart_embroidery', 'Kol manşetine isim'),
+  ('txt_cart_child', 'Çocuk'),
   ('txt_cart_per_item', '/ adet'),
   ('txt_cart_remove', 'Kaldır'),
   ('txt_cart_total', 'Toplam'),
@@ -200,6 +223,9 @@ Yelek | 675 | /images/ekler/yelek.svg | yelekli-pelerinli-takimlar'),
   ('txt_size_col', 'Yaş / Beden'),
   ('txt_height_col', 'Boy'),
   ('txt_weight_col', 'Kilo'),
+  ('txt_chest_col', 'Göğüs'),
+  ('txt_arm_col', 'Kol boyu'),
+  ('txt_leg_col', 'Pantolon boyu'),
   ('legal_title', 'Orimini'),
   ('legal_address', 'Adana, Türkiye'),
   ('legal_tax_info', ''),
@@ -212,21 +238,21 @@ Yelek | 675 | /images/ekler/yelek.svg | yelekli-pelerinli-takimlar'),
 on conflict (key) do nothing;
 
 -- sizes
-insert into sizes (slug, label, size_group, height, weight, is_active, sort_order) values
-  ('0-3-ay', '0-3 Ay', 'bebek', '56 - 62 cm', '3 - 6 kg', true, 1),
-  ('3-6-ay', '3-6 Ay', 'bebek', '62 - 68 cm', '6 - 8 kg', true, 2),
-  ('6-9-ay', '6-9 Ay', 'bebek', '68 - 74 cm', '8 - 9,5 kg', true, 3),
-  ('9-12-ay', '9-12 Ay', 'bebek', '74 - 80 cm', '9,5 - 11 kg', true, 4),
-  ('12-18-ay', '12-18 Ay', 'bebek', '80 - 86 cm', '11 - 12,5 kg', true, 5),
-  ('2-yas', '2 Yaş', 'cocuk', '86 - 92 cm', '12,5 - 14 kg', true, 6),
-  ('3-yas', '3 Yaş', 'cocuk', '92 - 98 cm', '14 - 16 kg', true, 7),
-  ('4-yas', '4 Yaş', 'cocuk', '98 - 104 cm', '16 - 18 kg', true, 8),
-  ('5-yas', '5 Yaş', 'cocuk', '104 - 110 cm', '18 - 20 kg', true, 9),
-  ('6-yas', '6 Yaş', 'cocuk', '110 - 116 cm', '20 - 22 kg', true, 10),
-  ('7-yas', '7 Yaş', 'cocuk', '116 - 122 cm', '22 - 25 kg', true, 11),
-  ('8-yas', '8 Yaş', 'cocuk', '122 - 128 cm', '25 - 28 kg', true, 12),
-  ('9-yas', '9 Yaş', 'cocuk', '128 - 134 cm', '28 - 31 kg', true, 13),
-  ('10-yas', '10 Yaş', 'cocuk', '134 - 140 cm', '31 - 35 kg', true, 14)
+insert into sizes (slug, label, size_group, height, weight, chest, arm, leg, is_active, sort_order) values
+  ('0-3-ay', '0-3 Ay', 'bebek', '50 - 62 cm', '3 - 6 kg', '38 - 42 cm', '14 - 18 cm', '24 - 30 cm', true, 1),
+  ('3-6-ay', '3-6 Ay', 'bebek', '62 - 68 cm', '6 - 8 kg', '42 - 45 cm', '18 - 20 cm', '30 - 33 cm', true, 2),
+  ('6-9-ay', '6-9 Ay', 'bebek', '68 - 74 cm', '8 - 9,5 kg', '45 - 47 cm', '20 - 22 cm', '33 - 36 cm', true, 3),
+  ('9-12-ay', '9-12 Ay', 'bebek', '74 - 80 cm', '9,5 - 11 kg', '47 - 49 cm', '22 - 24 cm', '36 - 39 cm', true, 4),
+  ('12-18-ay', '12-18 Ay', 'bebek', '80 - 86 cm', '11 - 12,5 kg', '49 - 51 cm', '24 - 26 cm', '39 - 41 cm', true, 5),
+  ('2-yas', '18-24 Ay', 'bebek', '86 - 92 cm', '12,5 - 14 kg', '51 - 53 cm', '26 - 28 cm', '41 - 44 cm', true, 6),
+  ('3-yas', '2-3 Yaş', 'cocuk', '92 - 98 cm', '14 - 16 kg', '53 - 55 cm', '28 - 31 cm', '44 - 48 cm', true, 7),
+  ('4-yas', '3-4 Yaş', 'cocuk', '98 - 104 cm', '16 - 18 kg', '55 - 57 cm', '31 - 34 cm', '48 - 52 cm', true, 8),
+  ('5-yas', '4-5 Yaş', 'cocuk', '104 - 110 cm', '18 - 20 kg', '57 - 59 cm', '34 - 37 cm', '52 - 56 cm', true, 9),
+  ('6-yas', '5-6 Yaş', 'cocuk', '110 - 116 cm', '20 - 22 kg', '59 - 61 cm', '37 - 40 cm', '56 - 60 cm', true, 10),
+  ('7-yas', '7 Yaş', 'cocuk', '116 - 122 cm', '22 - 25 kg', '', '', '', false, 11),
+  ('8-yas', '8 Yaş', 'cocuk', '122 - 128 cm', '25 - 28 kg', '', '', '', false, 12),
+  ('9-yas', '9 Yaş', 'cocuk', '128 - 134 cm', '28 - 31 kg', '', '', '', false, 13),
+  ('10-yas', '10 Yaş', 'cocuk', '134 - 140 cm', '31 - 35 kg', '', '', '', false, 14)
 on conflict (slug) do nothing;
 
 -- categories
@@ -236,7 +262,7 @@ insert into categories (slug, name, short_name, description, seo_title, seo_desc
   ('onluklu-takimlar', 'Önlüklü Takımlar', 'Önlüklü', 'İsim nakışlı önlüğü, bebe yaka gömleği ve pantolonuyla en çok istenen doğum günü takımlarımız.', 'Önlüklü Bebek Takımı | İsim Nakışlı Doğum Günü Takımları', 'İsim nakışlı önlüklü bebek takımları: sirk, aslan ve ayıcık modelleri. Bedene özel dikim, WhatsApp ile sipariş.', '/images/urunler/ady/sari-ayicik-pooh-nakisli-onluklu-uzun-takim.webp', '#F6ECC9', true, 3),
   ('yelekli-pelerinli-takimlar', 'Yelekli ve Pelerinli Takımlar', 'Yelekli / Pelerinli', 'Doğum günü prensleri için pelerin ve taçlı takımlar, davetler için ekose yelekli takımlar.', 'Yelekli ve Pelerinli Erkek Bebek Takımları', 'Pelerinli, taçlı ve yelekli doğum günü takımları. İsim nakışlı, bedene özel dikim, WhatsApp ile sipariş.', '/images/urunler/ady/siyah-gold-pelerinli-ve-tacli-prens-dogum-gunu-takimi.webp', '#EFE0EA', true, 4),
   ('hazir-urunler', 'Hazır Ürünler, Hemen Kargo', 'Hazır Ürün', '12-18 ay bedeninde hazır dikilmiş, stokla sınırlı indirimli takımlar. Sipariş sonrası hemen kargoya verilir.', 'Hazır Bebek Takımları 12-18 Ay | Hemen Kargo', '12-18 ay hazır salopet takımları, indirimli fiyatlarla hemen kargoda. WhatsApp ile kolay sipariş.', '/images/urunler/ady/lacivert-kucuk-prens-kisa-salopet-takim.webp', '#DDE7EE', true, 5),
-  ('kiz-elbise', 'Kız Elbise', 'Kız Elbise', 'Tül, dantel ve pamuklu kumaşlardan, pastel tonlarda kız çocuk elbiseleri. İstenirse yaka ya da etek ucuna isim nakışı işlenir.', 'Kız Çocuk Elbise | Pastel Tonlarda Özel Gün Elbiseleri', 'Pastel renklerde kız bebek ve kız çocuk elbiseleri. Doğum günü, düğün ve özel günler için 6 aydan 10 yaşa kadar beden seçenekleri.', '', '#EFE0EA', false, 6),
+  ('kiz-elbise', 'Kız Elbise', 'Kız Elbise', 'Tül, dantel ve pamuklu kumaşlardan, pastel tonlarda kız çocuk elbiseleri. İstenirse yaka ya da etek ucuna isim nakışı işlenir.', 'Kız Çocuk Elbise | Pastel Tonlarda Özel Gün Elbiseleri', 'Pastel renklerde kız bebek ve kız çocuk elbiseleri. Doğum günü, düğün ve özel günler için 6 aydan 6 yaşa kadar beden seçenekleri.', '', '#EFE0EA', false, 6),
   ('yenidogan-setleri', 'Yenidoğan Setleri', 'Yenidoğan', 'Hastane çıkışı ve ilk fotoğraflar için %100 pamuklu, isim nakışlı yenidoğan setleri. Hassas ciltlere uygun, yumuşak dokular.', 'Yenidoğan Setleri | İsim Nakışlı Hastane Çıkışı Setleri', 'İsim nakışlı hastane çıkışı ve yenidoğan setleri. %100 pamuk, 0-3 aydan 12-18 aya kadar beden, WhatsApp ile sipariş.', '', '#DDE7EE', false, 7)
 on conflict (slug) do nothing;
 
@@ -359,7 +385,7 @@ Nakışı yazın | İşlenecek isim veya tarihi ekleyin.
 WhatsApp''a gönderin | Sipariş bilgileriniz mesaja otomatik yazılır.
 Onay ve kargo | Ödeme ve teslim bilgilerini netleştirip hazırlamaya başlarız.', 'WhatsApp ile 4 adımda sipariş', null, 'Sıkça sorulan sorular', '/sikca-sorulan-sorular', 'Kolay sipariş', null, null, null, null, null),
   ('cta', 'Alt çağrı kutusu', true, 12, null, 'Aklınızdaki takımı birlikte tasarlayalım', null, '{telefon}', 'whatsapp', '{sehir} merkezli atölye', 'Beden, renk ya da nakış konusunda kararsız kaldıysanız bize yazın; size en uygun modeli birlikte seçelim.', null, null, null, null),
-  ('hero', 'Karşılama alanı (slider yerine kullanılabilir)', false, 20, '0-3 aydan 10 yaşa
+  ('hero', 'Karşılama alanı (slider yerine kullanılabilir)', false, 20, '0-3 aydan 6 yaşa
 Ücretsiz isim nakışı
 Türkiye geneli kargo', 'Minikler için sevgiyle işlenen, kişiye özel kıyafetler', null, 'Koleksiyonu keşfet', '/urunler', 'Custom-made for little ones', 'İsim ve tarih nakışlı salopet takımlar. Her parça {sehir}''daki atölyemizde, bebeğinize özel hazırlanır.', '/images/urunler/bej-aslan-salopet.webp', 'İsim ve doğum tarihi nakışlı bej aslan temalı 1 yaş salopet takımı', 'WhatsApp''tan sor', 'whatsapp'),
   ('banners', 'Bannerlar, kart görünümü (slider yerine)', false, 21, null, 'Size özel fırsatlar', null, null, null, 'Kampanyalar', null, null, null, null, null),
@@ -387,16 +413,24 @@ insert into pages (slug, title, seo_title, seo_description, is_system, is_active
 <p>Siparişiniz WhatsApp üzerinden onaylandıktan sonra ödeme bilgileri (havale / EFT vb.) tarafınıza iletilir.</p>
 <h2>Değişim ve iade</h2>
 <ul>
-<li>İsim, tarih gibi kişiye özel nakış işlenen ürünler, kişiye özel üretildiği için üretim hatası dışında iade ve değişime kabul edilmez.</li>
+<li><strong>Kişiye özel ürünlerde iade yoktur.</strong> İsim veya tarih yazdırılan ürünler sadece sizin için üretildiğinden, üretim hatası dışında iade ve değişime kabul edilmez.</li>
 <li>Nakışsız ürünlerde, teslimattan itibaren 14 gün içinde, kullanılmamış ve etiketi sökülmemiş olması şartıyla beden değişimi yapılabilir.</li>
 <li>Üretim hatası olan ürünlerde kargo ücreti tarafımıza aittir; ürün yenilenir ya da ücret iade edilir.</li>
 </ul>
 <p>Değişim ve iade talepleriniz için WhatsApp hattımızdan ({telefon}) bize ulaşın.</p>', null, null, null, null),
-  ('beden-rehberi', 'Beden Rehberi', 'Beden Rehberi - Bebek ve Çocuk Yaş Beden Tablosu', '0-3 aydan 10 yaşa kadar bebek ve çocuk beden tablosu: boy ve kilo aralıklarına göre doğru yaş / beden seçimi.', true, true, 6, 'Doğru bedeni seçmek için çocuğunuzun yaşından çok boy ve kilosuna bakmanızı öneririz. İki beden arasında kaldıysanız büyük olanı seçin.', null, null, '<h2>Nasıl ölçülür?</h2>
+  ('beden-rehberi', 'Beden Rehberi', 'Beden Rehberi - Bebek ve Çocuk Yaş Beden Tablosu', '0-3 aydan 6 yaşa kadar bebek ve çocuk beden tablosu: boy, kilo, göğüs, kol ve pantolon ölçülerine göre doğru yaş / beden seçimi.', true, true, 6, 'Doğru bedeni seçmek için çocuğunuzun yaşından çok boy ve kilosuna bakmanızı öneririz.', null, null, '<h2>Nasıl ölçülür?</h2>
 <ul>
 <li><strong>Boy:</strong> Çocuğunuzu çıplak ayakla duvara yaslayın, başının üstünden topuğuna kadar ölçün.</li>
 <li><strong>Göğüs:</strong> Kolların altından, göğsün en geniş yerinden mezurayı sıkmadan geçirin.</li>
+<li><strong>Kol boyu:</strong> Omuz başından bileğe kadar ölçün.</li>
+<li><strong>Pantolon boyu:</strong> Belden ayak bileğine kadar, bacağın dış yanından ölçün.</li>
 <li><strong>Özel dikim:</strong> Ölçüleriniz tabloya uymuyorsa WhatsApp''tan yazın, ölçüye göre dikelim.</li>
+</ul>
+<h2>Bilmeniz gerekenler</h2>
+<ul>
+<li>Ölçüler ortalama değerlerdir, çocuğunuzun gelişimine göre 1-2 cm farklılık gösterebilir.</li>
+<li>Bedenlerimiz rahat ve konforlu kalıptır.</li>
+<li>İki beden arasında kalırsanız bir üst bedeni tercih etmenizi öneririz.</li>
 </ul>', null, null, null, null),
   ('sikca-sorulan-sorular', 'Sıkça Sorulan Sorular', 'Sıkça Sorulan Sorular - Nasıl Sipariş Verilir?', '{site_adi}''den WhatsApp ile nasıl sipariş verilir, nakış, beden, kargo ve ödeme hakkında sıkça sorulan sorular.', true, true, 7, 'Aradığınız cevabı bulamazsanız WhatsApp''tan ({telefon}) bize yazın.', null, null, null, null, null, null, null),
   ('sepet', 'Sepetim', null, null, true, true, 8, 'Seçtiğiniz ürünleri tek bir WhatsApp mesajıyla bize gönderin, siparişinizi hemen onaylayalım.', null, null, null, null, null, null, null),
@@ -423,18 +457,18 @@ insert into pages (slug, title, seo_title, seo_description, is_system, is_active
   ('on-bilgilendirme-formu', 'Ön Bilgilendirme Formu', null, '{site_adi} ön bilgilendirme formu: satıcı bilgileri, ödeme, teslimat ve cayma hakkı.', true, true, 11, null, null, null, '<h2>Satıcı bilgileri</h2>
 {satici_bilgileri}
 <h2>Ürünün temel nitelikleri ve fiyatı</h2>
-<p>Ürünün adı, kodu, rengi, kumaşı, set içeriği ve vergiler dahil fiyatı ürün sayfasında yer alır. Seçilen yaş / beden, adet ve kişiye özel nakış bilgisi sipariş mesajında belirtilir.</p>
+<p>Ürünün adı, kodu, rengi, kumaşı, set içeriği ve vergiler dahil fiyatı ürün sayfasında yer alır. Seçilen yaş / beden, adet, çocuğun ölçüleri ve kişiye özel nakış bilgisi sipariş mesajında belirtilir.</p>
 <h2>Ödeme ve teslimat</h2>
 <p>Ödeme, sipariş onayı sonrası havale/EFT ile yapılır. Ürün, nakış onayından sonra genellikle 3-7 iş günü içinde kargoya verilir. {kargo_limit} ve üzeri siparişlerde kargo ücretsizdir.</p>
 <h2>Cayma hakkı</h2>
-<p>Nakışsız ürünlerde teslimden itibaren 14 gün içinde cayma hakkı vardır. Kişiye özel nakış işlenen ürünlerde, Mesafeli Sözleşmeler Yönetmeliği md. 15/1-ç uyarınca cayma hakkı bulunmaz. Ayrıntılar <a href="/mesafeli-satis-sozlesmesi">Mesafeli Satış Sözleşmesi</a>''nde yer alır.</p>
+<p>Nakışsız ürünlerde teslimden itibaren 14 gün içinde cayma hakkı vardır. Kişiye özel nakış işlenen ürünlerde, Mesafeli Sözleşmeler Yönetmeliği md. 15/1-b uyarınca cayma hakkı bulunmaz. Ayrıntılar <a href="/mesafeli-satis-sozlesmesi">Mesafeli Satış Sözleşmesi</a>''nde yer alır.</p>
 <h2>Şikâyet ve başvuru</h2>
 <p>Talep ve şikâyetlerinizi {telefon} numaralı WhatsApp hattına iletebilirsiniz. Tüketici Hakem Heyetleri ve Tüketici Mahkemeleri''ne başvuru hakkınız saklıdır.</p>', null, null, null, null),
   ('kvkk-aydinlatma-metni', 'KVKK Aydınlatma Metni', null, '{site_adi} kişisel verilerin korunması aydınlatma metni: siparişte hangi bilgilerin neden alındığı, nasıl saklandığı ve KVKK haklarınız.', true, true, 12, null, null, null, '<p>{satici_unvan} ("Veri Sorumlusu") olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında kişisel verilerinizi aşağıda açıklanan şekilde işliyoruz.</p>
 <h2>İşlenen kişisel veriler</h2>
 <ul>
 <li>Kimlik ve iletişim: ad, soyad, telefon numarası, teslimat adresi, e-posta</li>
-<li>Sipariş bilgileri: ürün, beden, nakış yapılacak isim ve tarih, ödeme bilgisi (dekont)</li>
+<li>Sipariş bilgileri: ürün, beden, çocuğun yaşı, boyu, kilosu ve beden ölçüleri, nakış yapılacak isim ve tarih, ödeme bilgisi (dekont)</li>
 <li>Yorum bilgileri: ad, şehir, puan ve yorum metni</li>
 <li>Teknik veriler: sepet ve favoriler (yalnızca tarayıcınızda tutulur), zorunlu çerezler</li>
 </ul>
@@ -465,14 +499,14 @@ on conflict (slug) do nothing;
 -- faqs
 insert into faqs (question, answer, is_active, sort_order)
 select * from (values
-  ('Nasıl sipariş verebilirim?', 'Ürün sayfasında yaş / beden seçip nakış bilgisini yazdıktan sonra "WhatsApp ile sipariş ver" butonuna basın. Sipariş bilgileriniz hazır bir mesaj olarak WhatsApp''ta açılır, göndermeniz yeterli. Birden fazla ürün için ürünleri sepete ekleyip sepetten tek mesajla gönderebilirsiniz.', true, 1),
+  ('Nasıl sipariş verebilirim?', 'Ürün sayfasında yaş / beden seçip çocuğun yaşını, boyunu, kilosunu ve nakış bilgisini yazdıktan sonra "WhatsApp ile sipariş ver" butonuna basın. Sipariş bilgileriniz hazır bir mesaj olarak WhatsApp''ta açılır, göndermeniz yeterli. Birden fazla ürün için ürünleri sepete ekleyip sepetten tek mesajla gönderebilirsiniz.', true, 1),
   ('İsim nakışı ücretli mi?', 'Kol manşetine isim nakışı ücretsizdir. Askıya isim isterseniz sipariş verirken ek ürün olarak ücretli seçebilirsiniz. Yazımı siparişten önce WhatsApp üzerinden sizinle teyit ederiz.', true, 2),
-  ('Hangi yaş ve bedenler var?', '0-3 ay, 3-6 ay, 6-9 ay, 9-12 ay ve 12-18 ay bebek bedenlerinin yanında 2 yaştan 10 yaşa kadar çocuk bedenleri hazırlıyoruz. Her ürünün mevcut bedenleri ürün sayfasında gösterilir.', true, 3),
+  ('Hangi yaş ve bedenler var?', '0-3 aydan 5-6 yaşa kadar 10 beden hazırlıyoruz. Boy, kilo, göğüs, kol ve pantolon ölçüleri Beden Rehberi sayfasında. Her ürünün mevcut bedenleri ürün sayfasında gösterilir.', true, 3),
   ('Sipariş ne kadar sürede elime ulaşır?', 'Nakış onayından sonra siparişler genellikle 3-7 iş günü içinde kargoya verilir. Kargo süresi bulunduğunuz ile göre 1-3 iş günüdür.', true, 4),
   ('Kargo ücreti ne kadar?', '{kargo_limit} ve üzeri siparişlerde kargo ücretsizdir. Altındaki siparişlerde kargo ücreti sipariş sırasında bildirilir.', true, 5),
   ('Ödemeyi nasıl yapıyorum?', 'Siparişiniz WhatsApp''ta onaylandıktan sonra ödeme bilgileri size iletilir.', true, 6),
   ('Özel renk ya da tema isteyebilir miyim?', 'Evet. Doğum günü teması, renk ya da nakış deseni için isteklerinizi WhatsApp''tan yazın, size özel bir takım hazırlayalım.', true, 7),
-  ('İade ve değişim yapabilir miyim?', 'Kişiye özel nakış işlenen ürünlerde üretim hatası dışında iade ve değişim yapılamaz. Nakışsız ürünlerde 14 gün içinde beden değişimi yapılabilir.', true, 8)
+  ('İade ve değişim yapabilir miyim?', 'İsim yazdırılan veya kişiye özel hazırlanan ürünlerde üretim hatası dışında iade ve değişim yapılmaz. Nakışsız ürünlerde 14 gün içinde beden değişimi yapılabilir.', true, 8)
 ) as v(question, answer, is_active, sort_order)
 where not exists (select 1 from faqs);
 

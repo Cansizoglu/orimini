@@ -95,11 +95,17 @@ create table if not exists sizes (
   size_group text default 'bebek',
   height text,
   weight text,
+  chest text,
+  arm text,
+  leg text,
   is_active boolean default true,
   sort_order integer default 0,
   created_at timestamptz default now(),
   updated_at timestamptz default now()
 );
+alter table sizes add column if not exists chest text;
+alter table sizes add column if not exists arm text;
+alter table sizes add column if not exists leg text;
 select orimini_setup_table('sizes');
 
 -- =============================================

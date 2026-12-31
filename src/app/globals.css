@@ -3066,3 +3066,63 @@ a.promo-card:hover {
 .extra-question {
   margin-bottom: 8px;
 }
+
+/* Çocuğun bilgileri ve iade uyarısı */
+.child-fields {
+  min-width: 0;
+}
+
+.child-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+  margin: 8px 0 12px;
+}
+
+.child-grid .field label {
+  font-size: 0.85rem;
+}
+
+.child-grid input[aria-invalid="true"] {
+  border-color: var(--sale);
+}
+
+.child-fields .form-error {
+  margin: 0 0 12px;
+}
+
+.no-return {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--sand);
+  border-left: 4px solid var(--sale);
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+  font-size: 0.88rem;
+}
+
+.no-return strong {
+  display: block;
+  color: var(--sale);
+}
+
+.size-table td,
+.size-table th {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .size-table table {
+    min-width: 0;
+  }
+
+  .size-table td,
+  .size-table th {
+    white-space: normal;
+    padding: 8px 5px;
+    font-size: 0.74rem;
+    line-height: 1.35;
+    text-align: center;
+  }
+}

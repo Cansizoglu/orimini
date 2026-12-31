@@ -17,13 +17,16 @@ export default async function SizeGuidePage() {
       <Breadcrumbs items={[{ name: "Beden Rehberi", href: "/beden-rehberi" }]} />
       <h1>{page ? fill(page.title, site) : "Beden Rehberi"}</h1>
       {page?.lead && <p className="lead">{fill(page.lead, site)}</p>}
-      <div className="table-wrap">
+      <div className="table-wrap size-table">
         <table>
           <thead>
             <tr>
               <th scope="col">{t(site, "txt_size_col")}</th>
               <th scope="col">{t(site, "txt_height_col")}</th>
               <th scope="col">{t(site, "txt_weight_col")}</th>
+              <th scope="col">{t(site, "txt_chest_col")}</th>
+              <th scope="col">{t(site, "txt_arm_col")}</th>
+              <th scope="col">{t(site, "txt_leg_col")}</th>
             </tr>
           </thead>
           <tbody>
@@ -32,6 +35,9 @@ export default async function SizeGuidePage() {
                 <th scope="row">{s.label}</th>
                 <td>{s.height}</td>
                 <td>{s.weight}</td>
+                <td>{s.chest}</td>
+                <td>{s.arm}</td>
+                <td>{s.leg}</td>
               </tr>
             ))}
           </tbody>
