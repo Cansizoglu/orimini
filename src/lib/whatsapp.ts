@@ -2,10 +2,16 @@ import { findCategory, fill, formatPrice, sizeLabel, t } from "./site";
 import { extrasTotal, extraText, type PickedExtra } from "./extras";
 import type { Category, Product, Site, Size } from "./types";
 
+export const childKeys = ["age", "height", "weight", "chest", "arm", "leg"] as const;
+// Çocuğun yaşı ve ölçüleri; ilk üçü siparişte zorunludur.
+export type ChildInfo = Partial<Record<(typeof childKeys)[number], string>>;
+export const childComplete = (c: ChildInfo) => childKeys.slice(0, 3).every((k) => c[k]?.trim());
+
 export type OrderLine = {
   product: Product;
   size: string;
   quantity: number;
+  child?: ChildInfo;
   personalization?: string;
   note?: string;
   extras?: PickedExtra[];
@@ -38,8 +44,13 @@ export function resolveLink(site: Site, link: string) {
   return { href: value || "/", external };
 }
 
+// Müşterinin isim yazdırdığı ürün: kol manşetine ya da ek ürüne (askıya) isim.
+export const isPersonalized = (l: Pick<OrderLine, "personalization" | "extras">) =>
+  Boolean(l.personalization?.trim() || l.extras?.some((e) => ISIM.test(e.name)));
+const ISIM = /isim|nakış/i;
+
 function describeLine(site: Site, catalog: Catalog, line: OrderLine, index?: number) {
-  const { product, size, quantity, personalization, note, extras = [] } = line;
+  const { product, size, quantity, child, personalization, note, extras = [] } = line;
   const prefix = index === undefined ? "" : `${index + 1}) `;
   const rows = [
     `${prefix}${t(site, "wa_lbl_product")}: ${product.name}`,
@@ -48,10 +59,12 @@ function describeLine(site: Site, catalog: Catalog, line: OrderLine, index?: num
     `${t(site, "wa_lbl_size")}: ${sizeLabel(catalog.sizes, size)}`,
     `${t(site, "wa_lbl_qty")}: ${quantity}`,
   ];
+  for (const k of childKeys) if (child?.[k]?.trim()) rows.push(`${t(site, `wa_lbl_child_${k}`)}: ${child[k].trim()}`);
   if (personalization?.trim()) rows.push(`${t(site, "wa_lbl_embroidery")}: ${personalization.trim()}`);
   if (extras.length)
     rows.push(`${t(site, "wa_lbl_extras")}: ${extras.map(extraText).join(", ")}`);
   if (note?.trim()) rows.push(`${t(site, "wa_lbl_note")}: ${note.trim()}`);
+  if (isPersonalized(line)) rows.push(t(site, "wa_no_return"));
   rows.push(`${t(site, "wa_lbl_price")}: ${formatPrice(lineTotal(line))}`);
   rows.push(`${t(site, "wa_lbl_link")}: ${site.url}/urun/${product.slug}?beden=${size}`);
   return rows.join("\n");

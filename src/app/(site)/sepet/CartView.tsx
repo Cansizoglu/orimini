@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useState } from "react";
 import { DeliveryFields } from "@/components/DeliveryFields";
 import { WhatsAppIcon } from "@/components/icons";
+import { NoReturnNotice } from "@/components/NoReturnNotice";
 import { OrderConsent } from "@/components/OrderConsent";
 import { SafeImage } from "@/components/SafeImage";
 import { useCart } from "@/lib/cart";
 import { useCatalog } from "@/lib/catalog";
 import { extraText } from "@/lib/extras";
 import { fill, formatPrice, sizeLabel, t } from "@/lib/site";
-import { cartOrderMessage, whatsappUrl, type Customer } from "@/lib/whatsapp";
+import { cartOrderMessage, childKeys, isPersonalized, whatsappUrl, type Customer } from "@/lib/whatsapp";
 
 export function CartView() {
   const { lines, total, ready, update, remove } = useCart();
@@ -37,7 +38,7 @@ export function CartView() {
   const message = cartOrderMessage(
     site,
     { categories, sizes },
-    lines.map(({ product, size, quantity, personalization, extras }) => ({ product, size, quantity, personalization, extras })),
+    lines.map(({ product, size, quantity, child, personalization, extras }) => ({ product, size, quantity, child, personalization, extras })),
     { ...customer, note },
   );
 
@@ -56,6 +57,12 @@ export function CartView() {
               <p>
                 {t(site, "txt_cart_size")}: {sizeLabel(sizes, l.size)}
               </p>
+              {childKeys.some((k) => l.child?.[k]) && (
+                <p>
+                  {t(site, "txt_cart_child")}:{" "}
+                  {childKeys.flatMap((k) => (l.child?.[k] ? [`${t(site, `txt_child_${k}`)}: ${l.child[k]}`] : [])).join(", ")}
+                </p>
+              )}
               {l.personalization && <p>
                   {t(site, "txt_cart_embroidery")}: {l.personalization}
                 </p>}
@@ -102,6 +109,7 @@ export function CartView() {
           <label htmlFor="siparis-notu">{t(site, "txt_cart_note")}</label>
           <textarea id="siparis-notu" rows={2} value={note} onChange={(e) => setNote(e.target.value)} />
         </div>
+        {lines.some(isPersonalized) && <NoReturnNotice />}
         <OrderConsent
           checked={consent}
           error={consentError && !consent}

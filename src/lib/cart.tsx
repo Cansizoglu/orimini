@@ -4,12 +4,14 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { useCatalog } from "./catalog";
 import { extrasTotal, pickExtras, type PickedExtra } from "./extras";
 import type { Product } from "./types";
+import { childKeys, type ChildInfo } from "./whatsapp";
 
 export type CartItem = {
   id: string;
   slug: string;
   size: string;
   quantity: number;
+  child?: ChildInfo;
   personalization?: string;
   // Seçilen ek ürünlerin adları
   extras?: string[];
@@ -75,7 +77,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const add = useCallback((item: Omit<CartItem, "id">) => {
     setItems((prev) => {
       const extras = item.extras?.length ? `|${item.extras.map((n) => `${n}:${item.extraAnswers?.[n] ?? ""}`).join("+")}` : "";
-      const key = `${item.slug}|${item.size}|${item.personalization?.trim() ?? ""}${extras}`;
+      const key = `${item.slug}|${item.size}|${item.personalization?.trim() ?? ""}${extras}|${childKeys.map((k) => item.child?.[k]?.trim() ?? "").join("/")}`;
       const existing = prev.find((i) => i.id === key);
       if (existing) {
         return prev.map((i) => (i.id === key ? { ...i, quantity: i.quantity + item.quantity } : i));

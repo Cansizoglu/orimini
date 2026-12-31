@@ -6,6 +6,9 @@ export type Size = {
   group: string;
   height: string;
   weight: string;
+  chest: string;
+  arm: string;
+  leg: string;
 };
 
 export type Category = {

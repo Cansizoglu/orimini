@@ -34,8 +34,11 @@
             "slug": "0-3-ay",
             "label": "0-3 Ay",
             "size_group": "bebek",
-            "height": "56 - 62 cm",
+            "height": "50 - 62 cm",
             "weight": "3 - 6 kg",
+            "chest": "38 - 42 cm",
+            "arm": "14 - 18 cm",
+            "leg": "24 - 30 cm",
             "is_active": true,
             "sort_order": 1
         },
@@ -45,6 +48,9 @@
             "size_group": "bebek",
             "height": "62 - 68 cm",
             "weight": "6 - 8 kg",
+            "chest": "42 - 45 cm",
+            "arm": "18 - 20 cm",
+            "leg": "30 - 33 cm",
             "is_active": true,
             "sort_order": 2
         },
@@ -54,6 +60,9 @@
             "size_group": "bebek",
             "height": "68 - 74 cm",
             "weight": "8 - 9,5 kg",
+            "chest": "45 - 47 cm",
+            "arm": "20 - 22 cm",
+            "leg": "33 - 36 cm",
             "is_active": true,
             "sort_order": 3
         },
@@ -63,6 +72,9 @@
             "size_group": "bebek",
             "height": "74 - 80 cm",
             "weight": "9,5 - 11 kg",
+            "chest": "47 - 49 cm",
+            "arm": "22 - 24 cm",
+            "leg": "36 - 39 cm",
             "is_active": true,
             "sort_order": 4
         },
@@ -72,51 +84,69 @@
             "size_group": "bebek",
             "height": "80 - 86 cm",
             "weight": "11 - 12,5 kg",
+            "chest": "49 - 51 cm",
+            "arm": "24 - 26 cm",
+            "leg": "39 - 41 cm",
             "is_active": true,
             "sort_order": 5
         },
         {
             "slug": "2-yas",
-            "label": "2 Yaş",
-            "size_group": "cocuk",
+            "label": "18-24 Ay",
+            "size_group": "bebek",
             "height": "86 - 92 cm",
             "weight": "12,5 - 14 kg",
+            "chest": "51 - 53 cm",
+            "arm": "26 - 28 cm",
+            "leg": "41 - 44 cm",
             "is_active": true,
             "sort_order": 6
         },
         {
             "slug": "3-yas",
-            "label": "3 Yaş",
+            "label": "2-3 Yaş",
             "size_group": "cocuk",
             "height": "92 - 98 cm",
             "weight": "14 - 16 kg",
+            "chest": "53 - 55 cm",
+            "arm": "28 - 31 cm",
+            "leg": "44 - 48 cm",
             "is_active": true,
             "sort_order": 7
         },
         {
             "slug": "4-yas",
-            "label": "4 Yaş",
+            "label": "3-4 Yaş",
             "size_group": "cocuk",
             "height": "98 - 104 cm",
             "weight": "16 - 18 kg",
+            "chest": "55 - 57 cm",
+            "arm": "31 - 34 cm",
+            "leg": "48 - 52 cm",
             "is_active": true,
             "sort_order": 8
         },
         {
             "slug": "5-yas",
-            "label": "5 Yaş",
+            "label": "4-5 Yaş",
             "size_group": "cocuk",
             "height": "104 - 110 cm",
             "weight": "18 - 20 kg",
+            "chest": "57 - 59 cm",
+            "arm": "34 - 37 cm",
+            "leg": "52 - 56 cm",
             "is_active": true,
             "sort_order": 9
         },
         {
             "slug": "6-yas",
-            "label": "6 Yaş",
+            "label": "5-6 Yaş",
             "size_group": "cocuk",
             "height": "110 - 116 cm",
             "weight": "20 - 22 kg",
+            "chest": "59 - 61 cm",
+            "arm": "37 - 40 cm",
+            "leg": "56 - 60 cm",
             "is_active": true,
             "sort_order": 10
         },
@@ -126,7 +156,10 @@
             "size_group": "cocuk",
             "height": "116 - 122 cm",
             "weight": "22 - 25 kg",
-            "is_active": true,
+            "chest": "",
+            "arm": "",
+            "leg": "",
+            "is_active": false,
             "sort_order": 11
         },
         {
@@ -135,7 +168,10 @@
             "size_group": "cocuk",
             "height": "122 - 128 cm",
             "weight": "25 - 28 kg",
-            "is_active": true,
+            "chest": "",
+            "arm": "",
+            "leg": "",
+            "is_active": false,
             "sort_order": 12
         },
         {
@@ -144,7 +180,10 @@
             "size_group": "cocuk",
             "height": "128 - 134 cm",
             "weight": "28 - 31 kg",
-            "is_active": true,
+            "chest": "",
+            "arm": "",
+            "leg": "",
+            "is_active": false,
             "sort_order": 13
         },
         {
@@ -153,7 +192,10 @@
             "size_group": "cocuk",
             "height": "134 - 140 cm",
             "weight": "31 - 35 kg",
-            "is_active": true,
+            "chest": "",
+            "arm": "",
+            "leg": "",
+            "is_active": false,
             "sort_order": 14
         }
     ],
@@ -224,7 +266,7 @@
             "short_name": "Kız Elbise",
             "description": "Tül, dantel ve pamuklu kumaşlardan, pastel tonlarda kız çocuk elbiseleri. İstenirse yaka ya da etek ucuna isim nakışı işlenir.",
             "seo_title": "Kız Çocuk Elbise | Pastel Tonlarda Özel Gün Elbiseleri",
-            "seo_description": "Pastel renklerde kız bebek ve kız çocuk elbiseleri. Doğum günü, düğün ve özel günler için 6 aydan 10 yaşa kadar beden seçenekleri.",
+            "seo_description": "Pastel renklerde kız bebek ve kız çocuk elbiseleri. Doğum günü, düğün ve özel günler için 6 aydan 6 yaşa kadar beden seçenekleri.",
             "image_url": "",
             "tint": "#EFE0EA",
             "is_active": false,
@@ -5227,7 +5269,7 @@
             "button_link": "/urunler",
             "button2_text": "WhatsApp'tan sor",
             "button2_link": "whatsapp",
-            "items": "0-3 aydan 10 yaşa\nÜcretsiz isim nakışı\nTürkiye geneli kargo",
+            "items": "0-3 aydan 6 yaşa\nÜcretsiz isim nakışı\nTürkiye geneli kargo",
             "is_active": false,
             "sort_order": 20
         },
@@ -5301,7 +5343,7 @@
         {
             "slug": "kargo-ve-iade",
             "title": "Kargo ve İade",
-            "content": "<h2>Hazırlık süresi</h2>\n<p>Ürünlerimiz sipariş üzerine, kişiye özel olarak hazırlanır. Nakış yazımını WhatsApp'tan onayladıktan sonra siparişiniz genellikle 3-7 iş günü içinde kargoya verilir. Yoğun dönemlerde (bayram, yılbaşı) bu süre uzayabilir; sipariş sırasında size net tarih bildiririz.</p>\n<h2>Kargo</h2>\n<ul>\n<li>{sehir} merkezli atölyemizden Türkiye'nin her yerine gönderim yapıyoruz.</li>\n<li>{kargo_limit} ve üzeri siparişlerde kargo ücretsizdir.</li>\n<li>Kargo takip numaranız WhatsApp üzerinden paylaşılır.</li>\n<li>{sehir} içi siparişlerde elden teslim seçeneği için bize yazabilirsiniz.</li>\n</ul>\n<h2>Ödeme</h2>\n<p>Siparişiniz WhatsApp üzerinden onaylandıktan sonra ödeme bilgileri (havale / EFT vb.) tarafınıza iletilir.</p>\n<h2>Değişim ve iade</h2>\n<ul>\n<li>İsim, tarih gibi kişiye özel nakış işlenen ürünler, kişiye özel üretildiği için üretim hatası dışında iade ve değişime kabul edilmez.</li>\n<li>Nakışsız ürünlerde, teslimattan itibaren 14 gün içinde, kullanılmamış ve etiketi sökülmemiş olması şartıyla beden değişimi yapılabilir.</li>\n<li>Üretim hatası olan ürünlerde kargo ücreti tarafımıza aittir; ürün yenilenir ya da ücret iade edilir.</li>\n</ul>\n<p>Değişim ve iade talepleriniz için WhatsApp hattımızdan ({telefon}) bize ulaşın.</p>",
+            "content": "<h2>Hazırlık süresi</h2>\n<p>Ürünlerimiz sipariş üzerine, kişiye özel olarak hazırlanır. Nakış yazımını WhatsApp'tan onayladıktan sonra siparişiniz genellikle 3-7 iş günü içinde kargoya verilir. Yoğun dönemlerde (bayram, yılbaşı) bu süre uzayabilir; sipariş sırasında size net tarih bildiririz.</p>\n<h2>Kargo</h2>\n<ul>\n<li>{sehir} merkezli atölyemizden Türkiye'nin her yerine gönderim yapıyoruz.</li>\n<li>{kargo_limit} ve üzeri siparişlerde kargo ücretsizdir.</li>\n<li>Kargo takip numaranız WhatsApp üzerinden paylaşılır.</li>\n<li>{sehir} içi siparişlerde elden teslim seçeneği için bize yazabilirsiniz.</li>\n</ul>\n<h2>Ödeme</h2>\n<p>Siparişiniz WhatsApp üzerinden onaylandıktan sonra ödeme bilgileri (havale / EFT vb.) tarafınıza iletilir.</p>\n<h2>Değişim ve iade</h2>\n<ul>\n<li><strong>Kişiye özel ürünlerde iade yoktur.</strong> İsim veya tarih yazdırılan ürünler sadece sizin için üretildiğinden, üretim hatası dışında iade ve değişime kabul edilmez.</li>\n<li>Nakışsız ürünlerde, teslimattan itibaren 14 gün içinde, kullanılmamış ve etiketi sökülmemiş olması şartıyla beden değişimi yapılabilir.</li>\n<li>Üretim hatası olan ürünlerde kargo ücreti tarafımıza aittir; ürün yenilenir ya da ücret iade edilir.</li>\n</ul>\n<p>Değişim ve iade talepleriniz için WhatsApp hattımızdan ({telefon}) bize ulaşın.</p>",
             "seo_title": "Kargo ve İade Koşulları",
             "seo_description": "{site_adi} kargo, teslimat, değişim ve iade koşulları. {kargo_limit} üzeri ücretsiz kargo.",
             "is_system": true,
@@ -5311,10 +5353,10 @@
         {
             "slug": "beden-rehberi",
             "title": "Beden Rehberi",
-            "lead": "Doğru bedeni seçmek için çocuğunuzun yaşından çok boy ve kilosuna bakmanızı öneririz. İki beden arasında kaldıysanız büyük olanı seçin.",
-            "content": "<h2>Nasıl ölçülür?</h2>\n<ul>\n<li><strong>Boy:</strong> Çocuğunuzu çıplak ayakla duvara yaslayın, başının üstünden topuğuna kadar ölçün.</li>\n<li><strong>Göğüs:</strong> Kolların altından, göğsün en geniş yerinden mezurayı sıkmadan geçirin.</li>\n<li><strong>Özel dikim:</strong> Ölçüleriniz tabloya uymuyorsa WhatsApp'tan yazın, ölçüye göre dikelim.</li>\n</ul>",
+            "lead": "Doğru bedeni seçmek için çocuğunuzun yaşından çok boy ve kilosuna bakmanızı öneririz.",
+            "content": "<h2>Nasıl ölçülür?</h2>\n<ul>\n<li><strong>Boy:</strong> Çocuğunuzu çıplak ayakla duvara yaslayın, başının üstünden topuğuna kadar ölçün.</li>\n<li><strong>Göğüs:</strong> Kolların altından, göğsün en geniş yerinden mezurayı sıkmadan geçirin.</li>\n<li><strong>Kol boyu:</strong> Omuz başından bileğe kadar ölçün.</li>\n<li><strong>Pantolon boyu:</strong> Belden ayak bileğine kadar, bacağın dış yanından ölçün.</li>\n<li><strong>Özel dikim:</strong> Ölçüleriniz tabloya uymuyorsa WhatsApp'tan yazın, ölçüye göre dikelim.</li>\n</ul>\n<h2>Bilmeniz gerekenler</h2>\n<ul>\n<li>Ölçüler ortalama değerlerdir, çocuğunuzun gelişimine göre 1-2 cm farklılık gösterebilir.</li>\n<li>Bedenlerimiz rahat ve konforlu kalıptır.</li>\n<li>İki beden arasında kalırsanız bir üst bedeni tercih etmenizi öneririz.</li>\n</ul>",
             "seo_title": "Beden Rehberi - Bebek ve Çocuk Yaş Beden Tablosu",
-            "seo_description": "0-3 aydan 10 yaşa kadar bebek ve çocuk beden tablosu: boy ve kilo aralıklarına göre doğru yaş / beden seçimi.",
+            "seo_description": "0-3 aydan 6 yaşa kadar bebek ve çocuk beden tablosu: boy, kilo, göğüs, kol ve pantolon ölçülerine göre doğru yaş / beden seçimi.",
             "is_system": true,
             "is_active": true,
             "sort_order": 6
@@ -5357,7 +5399,7 @@
         {
             "slug": "on-bilgilendirme-formu",
             "title": "Ön Bilgilendirme Formu",
-            "content": "<h2>Satıcı bilgileri</h2>\n{satici_bilgileri}\n<h2>Ürünün temel nitelikleri ve fiyatı</h2>\n<p>Ürünün adı, kodu, rengi, kumaşı, set içeriği ve vergiler dahil fiyatı ürün sayfasında yer alır. Seçilen yaş / beden, adet ve kişiye özel nakış bilgisi sipariş mesajında belirtilir.</p>\n<h2>Ödeme ve teslimat</h2>\n<p>Ödeme, sipariş onayı sonrası havale/EFT ile yapılır. Ürün, nakış onayından sonra genellikle 3-7 iş günü içinde kargoya verilir. {kargo_limit} ve üzeri siparişlerde kargo ücretsizdir.</p>\n<h2>Cayma hakkı</h2>\n<p>Nakışsız ürünlerde teslimden itibaren 14 gün içinde cayma hakkı vardır. Kişiye özel nakış işlenen ürünlerde, Mesafeli Sözleşmeler Yönetmeliği md. 15/1-ç uyarınca cayma hakkı bulunmaz. Ayrıntılar <a href=\"/mesafeli-satis-sozlesmesi\">Mesafeli Satış Sözleşmesi</a>'nde yer alır.</p>\n<h2>Şikâyet ve başvuru</h2>\n<p>Talep ve şikâyetlerinizi {telefon} numaralı WhatsApp hattına iletebilirsiniz. Tüketici Hakem Heyetleri ve Tüketici Mahkemeleri'ne başvuru hakkınız saklıdır.</p>",
+            "content": "<h2>Satıcı bilgileri</h2>\n{satici_bilgileri}\n<h2>Ürünün temel nitelikleri ve fiyatı</h2>\n<p>Ürünün adı, kodu, rengi, kumaşı, set içeriği ve vergiler dahil fiyatı ürün sayfasında yer alır. Seçilen yaş / beden, adet, çocuğun ölçüleri ve kişiye özel nakış bilgisi sipariş mesajında belirtilir.</p>\n<h2>Ödeme ve teslimat</h2>\n<p>Ödeme, sipariş onayı sonrası havale/EFT ile yapılır. Ürün, nakış onayından sonra genellikle 3-7 iş günü içinde kargoya verilir. {kargo_limit} ve üzeri siparişlerde kargo ücretsizdir.</p>\n<h2>Cayma hakkı</h2>\n<p>Nakışsız ürünlerde teslimden itibaren 14 gün içinde cayma hakkı vardır. Kişiye özel nakış işlenen ürünlerde, Mesafeli Sözleşmeler Yönetmeliği md. 15/1-b uyarınca cayma hakkı bulunmaz. Ayrıntılar <a href=\"/mesafeli-satis-sozlesmesi\">Mesafeli Satış Sözleşmesi</a>'nde yer alır.</p>\n<h2>Şikâyet ve başvuru</h2>\n<p>Talep ve şikâyetlerinizi {telefon} numaralı WhatsApp hattına iletebilirsiniz. Tüketici Hakem Heyetleri ve Tüketici Mahkemeleri'ne başvuru hakkınız saklıdır.</p>",
             "seo_description": "{site_adi} ön bilgilendirme formu: satıcı bilgileri, ödeme, teslimat ve cayma hakkı.",
             "is_system": true,
             "is_active": true,
@@ -5366,7 +5408,7 @@
         {
             "slug": "kvkk-aydinlatma-metni",
             "title": "KVKK Aydınlatma Metni",
-            "content": "<p>{satici_unvan} (\"Veri Sorumlusu\") olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu (\"KVKK\") kapsamında kişisel verilerinizi aşağıda açıklanan şekilde işliyoruz.</p>\n<h2>İşlenen kişisel veriler</h2>\n<ul>\n<li>Kimlik ve iletişim: ad, soyad, telefon numarası, teslimat adresi, e-posta</li>\n<li>Sipariş bilgileri: ürün, beden, nakış yapılacak isim ve tarih, ödeme bilgisi (dekont)</li>\n<li>Yorum bilgileri: ad, şehir, puan ve yorum metni</li>\n<li>Teknik veriler: sepet ve favoriler (yalnızca tarayıcınızda tutulur), zorunlu çerezler</li>\n</ul>\n<h2>İşleme amaçları ve hukuki sebepler</h2>\n<ul>\n<li>Siparişin alınması, hazırlanması, teslimi ve faturalandırılması (KVKK md. 5/2-c: sözleşmenin ifası)</li>\n<li>Yasal saklama ve bildirim yükümlülükleri (md. 5/2-ç: hukuki yükümlülük)</li>\n<li>Talep ve şikâyetlerin yanıtlanması (md. 5/2-f: meşru menfaat)</li>\n<li>Onayınızla ürün yorumlarının yayınlanması (md. 5/1: açık rıza)</li>\n</ul>\n<h2>Aktarım</h2>\n<p>Kişisel verileriniz yalnızca siparişin teslimi için kargo şirketlerine, ödeme için bankalara ve yasal zorunluluk halinde yetkili kamu kurumlarına aktarılır. Sipariş yazışmaları WhatsApp (Meta Platforms) üzerinden yürütüldüğünden, mesajlarınız bu hizmetin sunucularında işlenir.</p>\n<h2>Toplama yöntemi</h2>\n<p>Verileriniz, internet sitesi ve WhatsApp üzerinden sizin tarafınızdan iletilmesi yoluyla toplanır.</p>\n<h2>Haklarınız</h2>\n<p>KVKK md. 11 uyarınca; verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya silinmesini isteme, aktarıldığı üçüncü kişileri öğrenme, itiraz etme ve zararın giderilmesini talep etme haklarına sahipsiniz. Başvurularınızı {kvkk_iletisim} üzerinden iletebilirsiniz; talepler en geç 30 gün içinde yanıtlanır.</p>\n<p><strong>Veri sorumlusu:</strong> {satici_unvan}, {satici_adres}</p>",
+            "content": "<p>{satici_unvan} (\"Veri Sorumlusu\") olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu (\"KVKK\") kapsamında kişisel verilerinizi aşağıda açıklanan şekilde işliyoruz.</p>\n<h2>İşlenen kişisel veriler</h2>\n<ul>\n<li>Kimlik ve iletişim: ad, soyad, telefon numarası, teslimat adresi, e-posta</li>\n<li>Sipariş bilgileri: ürün, beden, çocuğun yaşı, boyu, kilosu ve beden ölçüleri, nakış yapılacak isim ve tarih, ödeme bilgisi (dekont)</li>\n<li>Yorum bilgileri: ad, şehir, puan ve yorum metni</li>\n<li>Teknik veriler: sepet ve favoriler (yalnızca tarayıcınızda tutulur), zorunlu çerezler</li>\n</ul>\n<h2>İşleme amaçları ve hukuki sebepler</h2>\n<ul>\n<li>Siparişin alınması, hazırlanması, teslimi ve faturalandırılması (KVKK md. 5/2-c: sözleşmenin ifası)</li>\n<li>Yasal saklama ve bildirim yükümlülükleri (md. 5/2-ç: hukuki yükümlülük)</li>\n<li>Talep ve şikâyetlerin yanıtlanması (md. 5/2-f: meşru menfaat)</li>\n<li>Onayınızla ürün yorumlarının yayınlanması (md. 5/1: açık rıza)</li>\n</ul>\n<h2>Aktarım</h2>\n<p>Kişisel verileriniz yalnızca siparişin teslimi için kargo şirketlerine, ödeme için bankalara ve yasal zorunluluk halinde yetkili kamu kurumlarına aktarılır. Sipariş yazışmaları WhatsApp (Meta Platforms) üzerinden yürütüldüğünden, mesajlarınız bu hizmetin sunucularında işlenir.</p>\n<h2>Toplama yöntemi</h2>\n<p>Verileriniz, internet sitesi ve WhatsApp üzerinden sizin tarafınızdan iletilmesi yoluyla toplanır.</p>\n<h2>Haklarınız</h2>\n<p>KVKK md. 11 uyarınca; verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya silinmesini isteme, aktarıldığı üçüncü kişileri öğrenme, itiraz etme ve zararın giderilmesini talep etme haklarına sahipsiniz. Başvurularınızı {kvkk_iletisim} üzerinden iletebilirsiniz; talepler en geç 30 gün içinde yanıtlanır.</p>\n<p><strong>Veri sorumlusu:</strong> {satici_unvan}, {satici_adres}</p>",
             "seo_description": "{site_adi} kişisel verilerin korunması aydınlatma metni: siparişte hangi bilgilerin neden alındığı, nasıl saklandığı ve KVKK haklarınız.",
             "is_system": true,
             "is_active": true,
@@ -5385,7 +5427,7 @@
     "faqs": [
         {
             "question": "Nasıl sipariş verebilirim?",
-            "answer": "Ürün sayfasında yaş / beden seçip nakış bilgisini yazdıktan sonra \"WhatsApp ile sipariş ver\" butonuna basın. Sipariş bilgileriniz hazır bir mesaj olarak WhatsApp'ta açılır, göndermeniz yeterli. Birden fazla ürün için ürünleri sepete ekleyip sepetten tek mesajla gönderebilirsiniz.",
+            "answer": "Ürün sayfasında yaş / beden seçip çocuğun yaşını, boyunu, kilosunu ve nakış bilgisini yazdıktan sonra \"WhatsApp ile sipariş ver\" butonuna basın. Sipariş bilgileriniz hazır bir mesaj olarak WhatsApp'ta açılır, göndermeniz yeterli. Birden fazla ürün için ürünleri sepete ekleyip sepetten tek mesajla gönderebilirsiniz.",
             "is_active": true,
             "sort_order": 1
         },
@@ -5397,7 +5439,7 @@
         },
         {
             "question": "Hangi yaş ve bedenler var?",
-            "answer": "0-3 ay, 3-6 ay, 6-9 ay, 9-12 ay ve 12-18 ay bebek bedenlerinin yanında 2 yaştan 10 yaşa kadar çocuk bedenleri hazırlıyoruz. Her ürünün mevcut bedenleri ürün sayfasında gösterilir.",
+            "answer": "0-3 aydan 5-6 yaşa kadar 10 beden hazırlıyoruz. Boy, kilo, göğüs, kol ve pantolon ölçüleri Beden Rehberi sayfasında. Her ürünün mevcut bedenleri ürün sayfasında gösterilir.",
             "is_active": true,
             "sort_order": 3
         },
@@ -5427,7 +5469,7 @@
         },
         {
             "question": "İade ve değişim yapabilir miyim?",
-            "answer": "Kişiye özel nakış işlenen ürünlerde üretim hatası dışında iade ve değişim yapılamaz. Nakışsız ürünlerde 14 gün içinde beden değişimi yapılabilir.",
+            "answer": "İsim yazdırılan veya kişiye özel hazırlanan ürünlerde üretim hatası dışında iade ve değişim yapılmaz. Nakışsız ürünlerde 14 gün içinde beden değişimi yapılabilir.",
             "is_active": true,
             "sort_order": 8
         }

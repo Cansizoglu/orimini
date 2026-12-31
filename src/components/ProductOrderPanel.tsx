@@ -8,9 +8,11 @@ import { useCatalog } from "@/lib/catalog";
 import { extrasFor, extrasTotal, pickExtras } from "@/lib/extras";
 import { formatPrice, t } from "@/lib/site";
 import type { Product } from "@/lib/types";
-import { questionMessage, singleOrderMessage, whatsappUrl, type Customer } from "@/lib/whatsapp";
+import { childComplete, questionMessage, singleOrderMessage, whatsappUrl, type ChildInfo, type Customer } from "@/lib/whatsapp";
+import { ChildFields } from "./ChildFields";
 import { DeliveryFields } from "./DeliveryFields";
 import { BagIcon, WhatsAppIcon } from "./icons";
+import { NoReturnNotice } from "./NoReturnNotice";
 import { OrderConsent } from "./OrderConsent";
 
 export function ProductOrderPanel({ product }: { product: Product }) {
@@ -31,6 +33,8 @@ export function ProductOrderPanel({ product }: { product: Product }) {
   const [chosen, setChosen] = useState<string[]>([]);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [answerError, setAnswerError] = useState(false);
+  const [child, setChild] = useState<ChildInfo>({});
+  const [childError, setChildError] = useState(false);
   const { add } = useCart();
   const extras = extrasFor(site, product);
   const picked = pickExtras(site, product, chosen, answers);
@@ -51,6 +55,11 @@ export function ProductOrderPanel({ product }: { product: Product }) {
       document.getElementById("beden-secimi")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return false;
     }
+    if (!childComplete(child)) {
+      setChildError(true);
+      document.getElementById("cocuk-bilgileri")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return false;
+    }
     if (missing) {
       setAnswerError(true);
       document.getElementById("ek-urunler")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -59,8 +68,8 @@ export function ProductOrderPanel({ product }: { product: Product }) {
     return true;
   };
 
-  const orderHref = size && consent && !missing
-    ? whatsappUrl(site, singleOrderMessage(site, { categories, sizes }, { product, size, quantity, personalization, note, extras: picked }, customer))
+  const orderHref = size && consent && !missing && childComplete(child)
+    ? whatsappUrl(site, singleOrderMessage(site, { categories, sizes }, { product, size, quantity, child, personalization, note, extras: picked }, customer))
     : undefined;
 
   return (
@@ -93,6 +102,8 @@ export function ProductOrderPanel({ product }: { product: Product }) {
           </p>
         )}
       </fieldset>
+
+      <ChildFields value={child} onChange={setChild} error={childError && !childComplete(child)} />
 
       {extras.length > 0 && (
         <fieldset id="ek-urunler" className="size-picker">
@@ -185,7 +196,7 @@ export function ProductOrderPanel({ product }: { product: Product }) {
           className="btn btn-outline"
           onClick={() => {
             if (!checkForm() || !size) return;
-            add({ slug: product.slug, size, quantity, personalization, extras: picked.map((e) => e.name), extraAnswers: answers });
+            add({ slug: product.slug, size, quantity, child, personalization, extras: picked.map((e) => e.name), extraAnswers: answers });
             setAdded(true);
           }}
         >
@@ -197,6 +208,8 @@ export function ProductOrderPanel({ product }: { product: Product }) {
         <summary>{t(site, "txt_delivery_title")}</summary>
         <DeliveryFields value={customer} onChange={setCustomer} />
       </details>
+
+      {product.personalization && <NoReturnNotice />}
 
       <OrderConsent
         checked={consent}

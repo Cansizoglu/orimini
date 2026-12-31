@@ -69,7 +69,7 @@ const loadAll = unstable_cache(
     const results = await Promise.all(tables.map(fetchTable));
     return Object.fromEntries(tables.map((t, i) => [t, results[i]])) as Record<Table, Row[]>;
   },
-  ["orimini-content-v7"],
+  ["orimini-content-v9"],
   // Veri yapısı değiştiğinde anahtar sürümünü artırın, eski önbellek kullanılmasın.
   { tags: [CONTENT_TAG], revalidate: 3600 },
 );
@@ -89,6 +89,9 @@ export const getContent = cache(async () => {
     group: str(r.size_group),
     height: str(r.height),
     weight: str(r.weight),
+    chest: str(r.chest),
+    arm: str(r.arm),
+    leg: str(r.leg),
   }));
 
   const categories: Category[] = raw.categories.filter(active).map((r) => ({
