@@ -2586,9 +2586,15 @@ a.promo-card:hover {
   animation: marquee-scroll var(--marquee-duration, 30s) linear infinite;
 }
 
-.marquee:hover .marquee-track,
 .marquee:focus-visible .marquee-track {
   animation-play-state: paused;
+}
+
+/* Yalnızca fareyle durur: telefonda dokununca "hover" takılı kalıp yazıyı durduruyordu. */
+@media (hover: hover) and (pointer: fine) {
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
 }
 
 .marquee-group {
@@ -2621,8 +2627,9 @@ a.promo-card:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Pil tasarrufu ya da "animasyonları azalt" açık telefonlarda durmaz, çok yavaş kayar. */
   .marquee-track {
-    animation: none;
+    animation-duration: calc(var(--marquee-duration, 30s) * 2.5);
   }
 }
 
