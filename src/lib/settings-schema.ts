@@ -18,7 +18,7 @@ export const settingGroups: SettingGroup[] = [
   {
     title: "🏷️ Marka ve genel bilgiler",
     fields: [
-      { key: "site_name", label: "Site adı", default: "Orimini" },
+      { key: "site_name", label: "Site adı", default: "Orimini Kids" },
       { key: "slogan", label: "Slogan (İngilizce üst yazı)", default: "Custom-made for little ones" },
       { key: "tagline", label: "Kısa tanım", default: "Kişiye özel nakışlı bebek ve çocuk kıyafetleri", wide: true },
       {
@@ -27,7 +27,7 @@ export const settingGroups: SettingGroup[] = [
         type: "textarea",
         wide: true,
         default:
-          "Orimini, Adana'da el emeğiyle hazırlanan kişiye özel nakışlı uzun ve kısa salopet takımlar, önlüklü ve pelerinli doğum günü takımları sunar. Bedene özel dikim, WhatsApp ile kolay sipariş.",
+          "Orimini Kids, Adana'da el emeğiyle hazırlanan kişiye özel nakışlı uzun ve kısa salopet takımlar, önlüklü ve pelerinli doğum günü takımları sunar. Bedene özel dikim, WhatsApp ile kolay sipariş.",
       },
       {
         key: "keywords",
@@ -435,7 +435,7 @@ export const settingGroups: SettingGroup[] = [
   {
     title: "⚖️ Satıcı bilgileri (sözleşme ve KVKK metinlerinde kullanılır)",
     fields: [
-      { key: "legal_title", label: "Resmi unvan", default: "Orimini" },
+      { key: "legal_title", label: "Resmi unvan", default: "Orimini Kids" },
       { key: "legal_address", label: "Açık adres", default: "Adana, Türkiye", wide: true },
       { key: "legal_tax_info", label: "Vergi dairesi / no", default: "" },
       { key: "legal_email", label: "Yasal e-posta", default: "" },
