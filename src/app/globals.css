@@ -1247,8 +1247,71 @@ p {
   transition: opacity 0.2s;
 }
 
-.gallery-main.is-zooming .gallery-hint {
+/* Görsel inceleme: geniş ekranda imlecin altındaki kare yanda büyük görünür. */
+.gallery-lens,
+.gallery-pane {
+  display: none;
+}
+
+.gallery.is-zooming .gallery-hint {
   opacity: 0;
+}
+
+@media (max-width: 900px) {
+  .gallery.is-zooming .gallery-zoom {
+    transform: scale(2.2);
+    transform-origin: var(--ox) var(--oy);
+  }
+}
+
+@media (min-width: 901px) {
+  .gallery {
+    --gallery-zoom: 2.4;
+  }
+
+  .gallery.is-zooming {
+    z-index: 5;
+  }
+
+  .gallery-lens {
+    display: block;
+    position: absolute;
+    left: var(--lx);
+    top: var(--ly);
+    width: calc(100% / var(--gallery-zoom));
+    height: calc(100% / var(--gallery-zoom));
+    border: 1px solid var(--brown);
+    border-radius: 8px;
+    background: rgba(255, 253, 249, 0.45);
+    pointer-events: none;
+  }
+
+  .gallery-pane {
+    display: block;
+    position: absolute;
+    left: calc(100% + 16px);
+    top: 0;
+    width: min(92%, calc((100vh - 150px) * 0.75));
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border: 1px solid var(--linen);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: 0 24px 48px -24px rgba(61, 42, 31, 0.55);
+    pointer-events: none;
+  }
+
+  .gallery-pane > div {
+    position: absolute;
+    left: calc(var(--lx) * var(--gallery-zoom) * -1);
+    top: calc(var(--ly) * var(--gallery-zoom) * -1);
+    width: calc(100% * var(--gallery-zoom));
+    height: calc(100% * var(--gallery-zoom));
+  }
+
+  .gallery-pane img {
+    object-fit: cover;
+  }
 }
 
 @media (hover: none) {
