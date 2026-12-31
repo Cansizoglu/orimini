@@ -69,7 +69,7 @@ const loadAll = unstable_cache(
     const results = await Promise.all(tables.map(fetchTable));
     return Object.fromEntries(tables.map((t, i) => [t, results[i]])) as Record<Table, Row[]>;
   },
-  ["orimini-content-v8"],
+  ["orimini-content-v9"],
   // Veri yapısı değiştiğinde anahtar sürümünü artırın, eski önbellek kullanılmasın.
   { tags: [CONTENT_TAG], revalidate: 3600 },
 );
